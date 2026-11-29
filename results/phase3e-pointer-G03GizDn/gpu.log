@@ -1,0 +1,20 @@
+L/learned gpu=6 attempt=1 status=1 complete=0/30
+L/grid gpu=7 attempt=1 status=1 complete=0/30
+L/learned gpu=6 attempt=2 status=1 complete=0/30
+L/grid gpu=7 attempt=2 status=1 complete=0/30
+Traceback (most recent call last):
+  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-pointer-G03GizDn/eval-harness/t1_phase3e_pointer_confirm.py", line 50, in <module>
+    confirm(parser.parse_args())
+  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-pointer-G03GizDn/eval-harness/t1_phase3e_pointer_confirm.py", line 32, in confirm
+    arms = {name:score(job.result()) for name,job in jobs.items()}
+  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-pointer-G03GizDn/eval-harness/t1_phase3e_pointer_confirm.py", line 32, in <dictcomp>
+    arms = {name:score(job.result()) for name,job in jobs.items()}
+  File "/share/project/zhoubowen/zhy/zyf/envs/mcvla/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/share/project/zhoubowen/zhy/zyf/envs/mcvla/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/share/project/zhoubowen/zhy/zyf/envs/mcvla/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-pointer-G03GizDn/eval-harness/t1_phase3e_confirmation_run.py", line 117, in run_job
+    raise RuntimeError(f"Missing cases in {group}: {sorted(set(seeds)-result.keys())}")
+RuntimeError: Missing cases in L/learned: [1800065482, 1800078537, 1800143375, 1800144511, 1800157379, 1800167205, 1800228061, 1800263905, 1800300777, 1800302681, 1800327777, 1800332180, 1800348572, 1800425165, 1800428984, 1800438736, 1800439631, 1800486727, 1800557100, 1800600521, 1800601837, 1800784585, 1800820884, 1800830858, 1800843550, 1800858746, 1800876772, 1800901025, 1800946447, 1800977985]
