@@ -48,7 +48,9 @@ ICCV 官方日期页列出 2027 年 10 月 3–7 日的会议日程，主会为 
 
 ### 学习式闭环结果
 
-首次评测在闭环评分前退出。评分包装器漏传控制器参数，两组均产生 0 条评分。修复后继续使用原 30 个场景、同一训练检查点和同一控制器。补跑已排在动作积分之后。 [首轮日志](phase3e-pointer-G03GizDn/gpu.log) · [恢复工具校验](phase3e-pointer-G03GizDn/eval-recovery.sha256)
+首次回调漏传控制器参数，两组均产生 0 条评分。恢复后沿用原种子、权重和控制器。 [首轮日志](phase3e-pointer-G03GizDn/gpu.log) · [恢复工具校验](phase3e-pointer-G03GizDn/eval-recovery.sha256)
+
+新种子闭环中，两段指针为 **11/30**，学到的目标格加最短路为 **30/30**。10 对孪生翻转 10/10，两臂均成功 1/10。按预注册门槛判定未通过。 [逐项指标](phase3e-pointer-G03GizDn/pointer-confirmation.json)
 
 ### 航位推算闭环结果
 
