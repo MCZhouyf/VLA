@@ -12,7 +12,8 @@ from t1_phase3e_confirmation_run import run_job, save_or_verify, score, twin_sum
 def confirm(args):
     run = args.run
     verify(run)
-    for manifest in ("cpu-harness.sha256","eval-harness.sha256"):
+    harness = args.eval_harness or run/"eval-harness"
+    for manifest in {"cpu-harness.sha256","eval-harness.sha256",f"{harness.name}.sha256"}:
         subprocess.run(["sha256sum","--check","--quiet",manifest],cwd=run,check=True)
     plan = json.loads((run/"seed-plan.json").read_text())
     if plan["evaluation"]!="learned_cell_pointers" or not json.loads((run/"frozen/metrics.json").read_text())["passed"]:
@@ -23,7 +24,6 @@ def confirm(args):
     common = ["--training-run",str(args.controller),"--room-weights",str(args.room_weights),
               "--pointer-weights",str(run/"fit/pointer.pt"),"--fixtures",str(run/"frozen/fixtures.json"),
               "--batch","3"]
-    harness = run/"eval-harness"
     with ThreadPoolExecutor(max_workers=2) as workers:
         (run/"gpu.progress").write_text("learned-and-grid\n")
         jobs = {name:workers.submit(run_job,run,f"L/{name}",gpu,seeds,[*common,"--pointer-type",name],
@@ -47,4 +47,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("run","controller","room-weights"):
         parser.add_argument(f"--{name}",type=Path,required=True)
+    parser.add_argument("--eval-harness",type=Path)
     confirm(parser.parse_args())

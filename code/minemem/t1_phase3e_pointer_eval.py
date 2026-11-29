@@ -56,7 +56,7 @@ def run(args):
 
     play = experiment.play
 
-    def scored_play(args, arena, config, outbound, policy, tag, arm, emit):
+    def scored_play(args, arena, controller, config, outbound, policy, tag, arm, emit):
         def score_row(row):
             # Room identity is a score only. The policy has already finished the episode.
             candidates = config["candidate_positions"]
@@ -64,7 +64,7 @@ def run(args):
             index = len(experiment.FIELDS)+2
             emit((*row[:index],room,*row[index+1:]))
 
-        return play(args,arena,config,outbound,policy,tag,arm,score_row)
+        return play(args,arena,controller,config,outbound,policy,tag,arm,score_row)
 
     experiment.GridPlanPolicy = create_policy
     experiment.play = scored_play

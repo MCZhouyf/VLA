@@ -48,4 +48,4 @@ ICCV 官方日期页列出 2027 年 10 月 3–7 日的会议日程，主会为 
 
 ### 学习式闭环结果
 
-运行以状态 1 退出。已归档实际产生的评分。 [运行日志](phase3e-pointer-G03GizDn/gpu.log)
+首次评测在闭环评分前退出。评分包装器漏传控制器参数，两组均产生 0 条评分。修复后继续使用原 30 个场景、同一训练检查点和同一控制器。补跑已排在动作积分之后。 [首轮日志](phase3e-pointer-G03GizDn/gpu.log) · [恢复工具校验](phase3e-pointer-G03GizDn/eval-recovery.sha256)
