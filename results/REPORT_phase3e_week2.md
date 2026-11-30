@@ -23,3 +23,40 @@
 将位姿作为模拟器提供的本体感知输入，明确记录使用的位置和朝向字段。Minecraft Java 官方说明指出 F3 调试屏可读取 XYZ，已有 Minecraft 研究也将 `player_pos` 的位置和朝向纳入观测。累积漂移曲线及动作积分诊断用于量化定位误差对闭环的影响。 [Minecraft 官方坐标说明](https://www.minecraft.net/en-us/article/exploring-minecraft) · [Minecraft 智能体观测定义，表 5](https://craftjarvis.github.io/SkillDiscovery/static/paper.pdf)
 
 T3 和新增对照在地形探针结果出来后安排。
+
+## 动作积分诊断结果
+
+正值增加终点误差，负值抵消。用真实偏航离线重算同一组动作，可将贡献分为朝向传播和剩余位移残差。
+
+| 组别 | 距离 | 原因 | 步数 | 每步平均误差 | 终点总贡献 | 朝向传播 | 剩余位移残差 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| action_only_closed_loop | 10 | straight_motion | 3592 | 0.017 格 | 0.76 格 | -0.00 格 | 0.76 格 |
+| action_only_closed_loop | 10 | turn_in_place | 6020 | 0.002 格 | 0.15 格 | -0.00 格 | 0.15 格 |
+| action_only_closed_loop | 30 | moving_turn | 5 | 0.011 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| action_only_closed_loop | 30 | stationary | 1 | 0.003 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| action_only_closed_loop | 30 | straight_motion | 7296 | 0.018 格 | 1.92 格 | -0.00 格 | 1.92 格 |
+| action_only_closed_loop | 30 | turn_in_place | 12053 | 0.002 格 | 0.37 格 | -0.00 格 | 0.37 格 |
+| action_only_closed_loop | 60 | blocked_elsewhere | 2 | 0.160 格 | 0.00 格 | 0.00 格 | -0.00 格 |
+| action_only_closed_loop | 60 | camera_yaw_mismatch | 15 | 0.019 格 | 0.00 格 | 0.00 格 | -0.00 格 |
+| action_only_closed_loop | 60 | descent | 30 | 0.003 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| action_only_closed_loop | 60 | moving_turn | 2 | 0.024 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| action_only_closed_loop | 60 | straight_motion | 12158 | 0.057 格 | 15.85 格 | 12.78 格 | 3.07 格 |
+| action_only_closed_loop | 60 | turn_in_place | 17787 | 0.009 格 | 3.79 格 | 2.88 格 | 0.90 格 |
+| action_only_closed_loop | 100 | blocked_elsewhere | 3 | 0.090 格 | 0.00 格 | 0.01 格 | -0.00 格 |
+| action_only_closed_loop | 100 | camera_yaw_mismatch | 30 | 0.006 格 | 0.00 格 | 0.00 格 | -0.00 格 |
+| action_only_closed_loop | 100 | descent | 60 | 0.001 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| action_only_closed_loop | 100 | straight_motion | 18887 | 0.101 格 | 48.57 格 | 46.39 格 | 2.17 格 |
+| action_only_closed_loop | 100 | turn_in_place | 22682 | 0.017 格 | 8.42 格 | 7.69 格 | 0.74 格 |
+| calibration_holdout | 30 | moving_turn | 2 | 0.013 格 | 0.00 格 | -0.00 格 | 0.00 格 |
+| calibration_holdout | 30 | straight_motion | 3198 | 0.016 格 | 1.95 格 | 0.00 格 | 1.95 格 |
+| calibration_holdout | 30 | turn_in_place | 813 | 0.008 格 | 0.32 格 | 0.00 格 | 0.32 格 |
+| true_pose_closed_loop | 30 | moving_turn | 3 | 0.011 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| true_pose_closed_loop | 30 | stationary | 1 | 0.003 格 | 0.00 格 | 0.00 格 | 0.00 格 |
+| true_pose_closed_loop | 30 | straight_motion | 6398 | 0.016 格 | 2.07 格 | -0.00 格 | 2.07 格 |
+| true_pose_closed_loop | 30 | turn_in_place | 1616 | 0.008 格 | 0.32 格 | -0.00 格 | 0.32 格 |
+
+[误差分解 CSV](phase3e-week2-20261130/diagnosis/odometry-error-breakdown.csv) · [逐场诊断](phase3e-week2-20261130/diagnosis/odometry-errors.json)
+
+## 自然地形运行状态
+
+运行以状态 1 退出。 [运行日志](phase3e-terrain-c11wbQL4/gpu.log)
