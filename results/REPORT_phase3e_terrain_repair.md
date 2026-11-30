@@ -25,3 +25,7 @@
 ## 训练标签来源
 
 [原控制器跳跃标签统计](phase3e-terrain-repair-3DskxJQe/original-training-jump-audit.json) · [独立修复种子](phase3e-terrain-repair-3DskxJQe/seed-plan.json) · [去重审计](phase3e-terrain-repair-3DskxJQe/seed-audit.json)
+
+## 越障数据采集
+
+采集退出状态为 1。 [采集日志](phase3e-terrain-repair-3DskxJQe/capture.log)
