@@ -721,6 +721,17 @@ python3 -B code/minemem/t1_phase3e_odometry_diagnosis.py \
 
 [第二周报告](results/REPORT_phase3e_week2.md)
 
+自然地形控制修复用独立的训练、DART 和验证种子。使用包含正式种子注册的归档检出生成修复计划，再在继承地形评测环境的独立运行目录采集和调度。
+
+```bash
+python3 -B code/minemem/t1_phase3e_terrain_repair.py register \
+  --checkout "$inventory_checkout" --evaluation-plan "$terrain_run/seed-plan.json" --output "$repair_seed_output"
+T1_TERRAIN_WORKERS=16 bash "$repair_run/harness/t1_phase3e_terrain_cpu.sh" "$repair_run" repair
+bash "$repair_run/harness/t1_phase3e_terrain_repair_run.sh" "$repair_run" "$terrain_run" "$controller"
+```
+
+[自然地形控制诊断与修复](results/REPORT_phase3e_terrain_repair.md)
+
 ## 研究交接总报告
 
 完整阶段事实、证据边界、原始结果索引和接手复核命令见

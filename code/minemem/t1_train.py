@@ -294,8 +294,9 @@ def train(args):
     rows = [json.loads(line) for line in dataset_bytes.splitlines()]
     dataset = [row for row in rows if row["split"] == "train" and row["selected_labels"] > 0]
     validation = [row for row in rows if row["split"] == "validation"] if args.validate_every else []
-    if args.validate_every and sum(row["selected_frames"] for row in validation) != 6500:
-        raise ValueError("Periodic validation requires the complete 6,500-frame split")
+    validation_frame_count = getattr(args, "validation_frame_count", 6500)
+    if args.validate_every and sum(row["selected_frames"] for row in validation) != validation_frame_count:
+        raise ValueError(f"Periodic validation requires all {validation_frame_count:,} registered validation frames")
     if not dataset:
         raise ValueError("No return actions in the specified training index")
     sources = None
@@ -371,6 +372,8 @@ def train(args):
         checkpoint_every=args.checkpoint_every,
         train_microbatch_size=args.train_microbatch_size,
     )
+    if validation_frame_count != 6500:
+        settings["validation_frame_count"] = validation_frame_count
     if initialization is not None:
         settings.update(initialize_from=str(initialization), initialize_update=initial_result["updates"])
     if frozen_controller is not None:
@@ -540,6 +543,7 @@ def main():
     parser.add_argument("--quantized", action="store_true")
     parser.add_argument("--validate-every", type=int)
     parser.add_argument("--validation-batch-size", type=int, default=1)
+    parser.add_argument("--validation-frame-count", type=int, default=6500)
     parser.add_argument("--checkpoint-every", type=int, default=0)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--cache-vision", action="store_true")
@@ -565,7 +569,8 @@ def main():
         schedule = args.output.parent / "validation_schedule.json"
         args.validate_every = int(json.loads(schedule.read_text())["interval"]) if schedule.is_file() else 0
     if (args.epochs <= 0 or not 0 < args.train_microbatch_size <= args.accumulation or args.budget_seconds < 0
-            or args.validate_every < 0 or args.validation_batch_size <= 0 or args.checkpoint_every < 0
+            or args.validate_every < 0 or args.validation_batch_size <= 0 or args.validation_frame_count <= 0
+            or args.checkpoint_every < 0
             or not 0 <= args.history_dropout <= 1 or (args.max_updates is not None and args.max_updates <= 0)
             or (args.position_value_scale is not None and (not math.isfinite(args.position_value_scale)
                                                            or args.position_value_scale < 0))
