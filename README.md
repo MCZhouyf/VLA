@@ -696,6 +696,27 @@ python3 -B code/minemem/t1_phase3e_pose_plot.py "$confirmation_run/confirmation-
 
 [补充实验与投稿日期核对](results/REPORT_phase3e_followup.md)
 
+#### 论文 A 第二周的自然地形和漂移
+
+在包含第一周归档的检出上生成地形种子。服务器运行目录含同一份种子表、SHA-256 清单和原 v3 源码。先对独立试点运行 CPU 教师与脚本评测，再用同批冻结布景跑共享 7B。
+
+```bash
+python3 -B code/minemem/t1_phase3e_terrain_eval.py plan "$inventory_checkout" "$terrain_seed_output"
+T1_TERRAIN_WORKERS=8 bash "$terrain_run/harness/t1_phase3e_terrain_cpu.sh" "$terrain_run" pilot
+python3 -B "$terrain_run/harness/t1_phase3e_terrain_run.py" \
+  --run "$terrain_run" --controller "$controller" --cohort pilot
+```
+
+正式评测对应的 `--cohort evaluation` 使用已注册的四层各 30 场。累积漂移使用 `t1_phase3e_drift_run.py`，并用 `t1_phase3e_drift_plot.py` 将 `drift-results.json` 转成 PDF。动作积分误差从原执行动作与回程轨迹复算。
+
+```bash
+python3 -B code/minemem/t1_phase3e_odometry_diagnosis.py \
+  --calibration "$odometry_calibration" --offline "$archived_actions" \
+  --confirmation "$confirmation_run" --odometry "$odometry_run" --output "$diagnosis_output"
+```
+
+[第二周报告](results/REPORT_phase3e_week2.md)
+
 ## 研究交接总报告
 
 完整阶段事实、证据边界、原始结果索引和接手复核命令见

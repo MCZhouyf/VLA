@@ -32,27 +32,35 @@ class LearnedGoalGrid(PointerPolicy):
         return waypoint_instruction(*waypoint_labels(pose,target))
 
 
-def run(args):
-    checkpoint = torch.load(args.pointer_weights,map_location="cpu",weights_only=True)
-    if hashlib.sha256(args.room_weights.read_bytes()).hexdigest()!=checkpoint["room_weights_sha256"]:
+def load_pointer(pointer_weights, room_weights):
+    checkpoint = torch.load(pointer_weights,map_location="cpu",weights_only=True)
+    if hashlib.sha256(room_weights.read_bytes()).hexdigest()!=checkpoint["room_weights_sha256"]:
         raise ValueError("Use the frozen visual projection from training")
     pointer = CellPointers(checkpoint["visual_width"]).to("cuda").eval()
     pointer.load_state_dict(checkpoint["state"])
+    return pointer
 
-    @torch.inference_mode()
+
+@torch.inference_mode()
+def build_pointer_policy(models, outbound, seed, shuffle_visual, pointer, kind):
+    indices = sorted(set(range(0,len(outbound),STRIDE)) | {len(outbound)-1})
+    poses = [frame[1] for frame in outbound]
+    frames = models.images([open_jpeg(outbound[i][0]) for i in indices],(models.side,))[models.side]
+    appearance = models.rooms.embed(frames)
+    if shuffle_visual:
+        permutation = torch.randperm(len(indices),generator=torch.Generator().manual_seed(seed))
+        appearance = appearance[permutation.to(appearance.device)]
+    memory = CellMemory(poses,[poses[i] for i in indices],appearance)
+    policy = LearnedGoalGrid(pointer,memory,poses) if kind=="grid" else PointerPolicy(pointer,memory)
+    policy.slot = -1
+    return policy
+
+
+def run(args):
+    pointer = load_pointer(args.pointer_weights,args.room_weights)
+
     def create_policy(models, outbound, seed, shuffle_visual, tracking_repair=False):
-        indices = sorted(set(range(0,len(outbound),STRIDE)) | {len(outbound)-1})
-        poses = [frame[1] for frame in outbound]
-        frames = models.images([open_jpeg(outbound[i][0]) for i in indices],(models.side,))[models.side]
-        appearance = models.rooms.embed(frames)
-        if shuffle_visual:
-            permutation = torch.randperm(len(indices),generator=torch.Generator().manual_seed(seed))
-            appearance = appearance[permutation.to(appearance.device)]
-        memory = CellMemory(poses,[poses[i] for i in indices],appearance)
-        policy = (LearnedGoalGrid(pointer,memory,poses) if args.pointer_type=="grid"
-                  else PointerPolicy(pointer,memory))
-        policy.slot = -1
-        return policy
+        return build_pointer_policy(models,outbound,seed,shuffle_visual,pointer,args.pointer_type)
 
     play = experiment.play
 

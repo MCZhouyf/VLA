@@ -196,13 +196,20 @@ def run(args):
 
 def main():
     entry=argparse.ArgumentParser(add_help=False)
-    entry.add_argument("--mode",choices=(*MODES,"a","pointer","pointer-twin"),required=True)
+    entry.add_argument("--mode",choices=(*MODES,"a","pointer","pointer-twin","terrain"),required=True)
     entry.add_argument("--repaired-scene",action="store_true")
     entry.add_argument("--ground-repair-world",type=int)
     entry.add_argument("--pose-noise",nargs=2,type=float,metavar=("BLOCKS","DEGREES"))
+    entry.add_argument("--pose-drift",nargs=2,type=float,metavar=("BLOCKS","DEGREES"))
+    entry.add_argument("--drift-pointer-weights",type=Path)
     entry.add_argument("--odometry-calibration",type=Path)
     if "--help" not in sys.argv[1:]:
         options,rest=entry.parse_known_args()
+        if options.mode=="terrain":
+            from t1_phase3e_terrain_eval import cli as terrain_cli
+
+            terrain_cli(["run","--arm","7b",*rest])
+            return
         if options.mode in ("pointer","pointer-twin"):
             # The eval module must share this process's loaded entry module.
             sys.modules["t1_phase3e_confirmation_gpu"]=sys.modules[__name__]
@@ -227,6 +234,12 @@ def main():
 
                 evaluator.FirstArrivalArena=arena_for_world
             args=parse_args(rest)
+            if options.pose_drift:
+                from t1_phase3e_drift import install_drift
+
+                if options.pose_noise or options.odometry_calibration or not options.drift_pointer_weights:
+                    entry.error("Cumulative drift uses the registered learned goal readout")
+                install_drift(evaluator,args,options.drift_pointer_weights,options.pose_drift)
             if options.pose_noise:
                 from t1_phase3e_pose_noise import install_noise
 
