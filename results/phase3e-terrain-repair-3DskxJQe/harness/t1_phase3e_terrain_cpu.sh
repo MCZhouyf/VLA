@@ -67,10 +67,19 @@ if [[ $(cat "$first/exit_status") != 0 ]]; then
     if [[ $cohort == pilot ]]; then
         workers=1
     fi
-    launch "$retry" --previous "$first"
+    if [[ ! -s "$retry/exit_status" ]]; then
+        launch "$retry" --previous "$first"
+    fi
     attempts+=("$retry")
 fi
 if [[ $cohort == repair ]]; then
+    if [[ ${#attempts[@]} == 2 && $(cat "$retry/exit_status") != 0 ]]; then
+        recovery="$run/$cohort-3"
+        if [[ ! -s "$recovery/exit_status" ]]; then
+            launch "$recovery" --previous "${attempts[@]}"
+        fi
+        attempts+=("$recovery")
+    fi
     "$engine" -B "$entry" index --plan "$run/seed-plan.json" --attempts "${attempts[@]}" --output "$run/index"
 else
     "$engine" -B "$entry" freeze --plan "$run/seed-plan.json" --cohort "$cohort" --attempts "${attempts[@]}" \

@@ -62,6 +62,18 @@ def register(args):
 
 class ObstacleCaptureArena(TerrainArena):
     jump_labels = 0
+    water_protection = None
+
+    def executed_return_action(self, correction):
+        if self.perturb_return and self.water_protection is not None:
+            origin, intervals = self.water_protection
+            pose = self.info["player_pos"]
+            depth = sum((pose[axis] - center) * direction
+                        for axis, center, direction in zip(("x", "z"), origin, self.direction, strict=True))
+            if any(lo <= depth <= hi for lo, hi in intervals):
+                self.noise_remaining = 0
+                return correction
+        return super().executed_return_action(correction)
 
     def teacher_step(self, yaw_delta=0.0, forward=False, jump=False, record=False):
         super().teacher_step(yaw_delta, forward, jump, record)
@@ -84,6 +96,12 @@ def collect_case(row, output):
         dart = row["role"] == "dart"
         if dart:
             scene["dart"] = dict(probability=DART_PROBABILITY, duration=[1, 3])
+            if row["terrain"] == "water":
+                # A stop or turn in the pool can interrupt the teacher's water exit.
+                intervals = [(depth-2, depth+5) for depth in scene["terrain"]["pool_depths"]]
+                x, _, z = scene["arena_origin"]
+                arena.water_protection = ((x+.5, z+.5), intervals)
+                scene["dart"]["protected_pool_depths"] = intervals
         returns = arena.collect_route(scene, dart)
         scene["teacher_jump_labels"] = arena.jump_labels
         split = "validation" if row["role"] == "validation" else "train"
