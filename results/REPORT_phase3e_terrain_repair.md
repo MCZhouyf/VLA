@@ -28,4 +28,16 @@
 
 ## 越障数据采集
 
-首次采集与同种子重试共获得 78/90 条轨迹、30,628 条回程标签和 520 条跳跃。缺失的 12 条均为浅水 DART，两次都在教师回程超时。浅水常规 12/12、验证 6/6 均已走通。已按原种子提交第三次采集，保留每个水池前后过渡段的教师动作，允许在其余路段继续施加原有 20% DART 扰动。 [初次停机日志](phase3e-terrain-repair-3DskxJQe/water-dart-recovery/capture.log)
+| 地形与划分 | 轨迹 | 回程标签 | 跳跃标签 |
+| --- | ---: | ---: | ---: |
+| elevation/dart | 12 | 6606 | 79 |
+| elevation/teacher | 12 | 3668 | 47 |
+| elevation/validation | 6 | 1838 | 24 |
+| steps/dart | 12 | 6573 | 64 |
+| steps/teacher | 12 | 3557 | 38 |
+| steps/validation | 6 | 1719 | 16 |
+| water/dart | 12 | 6261 | 197 |
+| water/teacher | 12 | 4454 | 168 |
+| water/validation | 6 | 2213 | 84 |
+
+[索引校验](phase3e-terrain-repair-3DskxJQe/index/summary.json)

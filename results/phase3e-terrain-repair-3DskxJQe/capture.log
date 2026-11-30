@@ -2,11 +2,3 @@ Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst othe
 Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
 Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
 See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
-Traceback (most recent call last):
-  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-terrain-repair-3DskxJQe/harness/t1_phase3e_terrain_repair.py", line 237, in <module>
-    main()
-  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-terrain-repair-3DskxJQe/harness/t1_phase3e_terrain_repair.py", line 233, in main
-    {"register": register, "collect": collect, "index": build_index, "evaluate": evaluate}[args.command](args)
-  File "/share/project/zhoubowen/zhy/zyf/results/phase3e-terrain-repair-3DskxJQe/harness/t1_phase3e_terrain_repair.py", line 143, in build_index
-    raise ValueError(f"Missing supervised jump examples in {dict(jumps)}")
-ValueError: Missing supervised jump examples in {'steps/dart': 64, 'elevation/dart': 79, 'steps/validation': 16, 'elevation/validation': 24, 'steps/teacher': 38, 'elevation/teacher': 47, 'water/teacher': 168, 'water/validation': 84}
