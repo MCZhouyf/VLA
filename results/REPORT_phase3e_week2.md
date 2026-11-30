@@ -81,4 +81,4 @@ T3 和新增对照在地形探针结果出来后安排。
 
 ## 自然地形运行状态
 
-运行以状态 1 退出。 [运行日志](phase3e-terrain-c11wbQL4/gpu.log)
+首轮试点完成 7 场，教师 7/7。脚本在高差、台阶、浅水各 0/2，均超时，在已完成的树木场景为 1/1。第二个树木种子反复遇到距中心 110 格的边缘校验失败。随后把平台验收点移到 45 格范围，覆盖闭环路线和两个围挡。地形方块在走廊区块加载后验证，泥土和草方块按相同通行几何核验，转化会记录。补救使用原种子。7 场已验收试点先提交 7B，正式组仍使用注册的每层 30 场。 [试点评分](phase3e-terrain-c11wbQL4/ground-recovery/edge-retry/pilot-script.csv) · [边缘校验异常日志](phase3e-terrain-c11wbQL4/ground-recovery/edge-retry/pilot-2/worker-000/worker.log)

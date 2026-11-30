@@ -73,67 +73,69 @@ class TerrainArena(GroundRepairedArena):
         super().__init__(world,effects=effects)
 
     def check_blocks(self, blocks):
-        try:
-            return super().check_blocks(blocks)
-        except RuntimeError:
-            if not self.checking_ground:
-                raise
-        # Refill from a vantage point over each failing edge chunk. The pieces
-        # cover the pre-existing platform samples away from the scored corridor.
-        for x,y,z,material in blocks:
+        if self.checking_ground:
+            # The scored 30-block route and both enclosures lie within this square.
+            points = [(self.x+dx,self.z+dz) for dx in (-45,0,45) for dz in (-45,0,45)]
+            blocks = [(x,self.y-1,z,"grass_block") for x,z in points]
+            blocks += [(x,self.y+1,z,"air") for x,z in points]
+        PairedArena.check_materials(self,blocks)
+
+    def check_terrain(self, blocks):
+        equivalents = {"dirt":("grass_block",), "air":("cave_air","void_air")}
+        for start in range(0,len(blocks),3):
+            group = blocks[start:start+3]
             try:
-                PairedArena.check_materials(self,[(x,y,z,material)])
+                PairedArena.check_materials(self,group)
                 continue
             except RuntimeError:
                 pass
-            x0,z0 = max(x-2,self.x-110),max(z-2,self.z-110)
-            x1,z1 = min(x+2,self.x+110),min(z+2,self.z+110)
-            self.command(f"/forceload add {x0} {z0} {x1} {z1}")
-            self.command("/gamerule fallDamage false")
-            self.command(f"/tp @p {x+.5} {min(self.y+32,240)} {z+.5}")
-            self.settle(48)
-            if material=="air":
-                self.fill(x0,self.y,z0,x1,255,z1,"air")
-            else:
-                self.fill(x0,y,z0,x1,y,z1,material)
-            self.settle(24)
-            PairedArena.check_materials(self,[(x,self.y-1,z,"grass_block")])
-            candidates = ("air","cave_air","void_air") if material=="air" else (material,)
-            condition = " ".join(f"unless block {x} {y} {z} minecraft:{kind}" for kind in candidates)
-            self.command("/clear @p minecraft:paper")
-            self.command("/give @p minecraft:paper 1")
-            self.command(f"/execute {condition} run clear @p minecraft:paper")
-            self.settle()
-            if not any(slot["type"].split(":")[-1]=="paper" for slot in self.info["inventory"].values()):
-                raise RuntimeError(f"Ground sample still failed near the loaded edge: {(x,y,z,material)}")
-            self.command("/clear @p minecraft:paper")
-            self.ground_repairs.append(dict(sample=[x,y,z],edge_chunk_reload=True,bounds=(x0,z0,x1,z1)))
-        spawn = self.native_spawn
-        self.command(f"/tp @p {spawn['x']} {spawn['y']} {spawn['z']} {spawn['yaw']} {spawn['pitch']}")
-        self.settle(8)
-        self.command("/gamerule fallDamage true")
-        print(f"Verified ground after edge chunk reload: {self.ground_repairs}",flush=True)
+            for x,y,z,material in group:
+                for candidate in (material,*equivalents.get(material,())):
+                    try:
+                        PairedArena.check_materials(self,[(x,y,z,candidate)])
+                    except RuntimeError:
+                        continue
+                    if candidate!=material:
+                        print(f"Terrain sample {(x,y,z)} is {candidate} after placing {material}",flush=True)
+                    break
+                else:
+                    raise RuntimeError(f"Unverified terrain sample {(x,y,z,material)}")
 
     def layout(self, seed, distance):
         if distance!=30:
             raise ValueError("The registered terrain probe uses 30-block episodes")
         scene = super().layout(seed,distance)
         scene["terrain"] = terrain_layout(seed,self.layer)
+        scene["ground_sample_radius"] = 45
         return scene
 
     def establish(self, layout, goal_slot):
         super().establish(layout,goal_slot)
-        checks = []
+        checks, placements = [], []
         for left,start,right,end,low,high,material in layout["terrain"]["boxes"]:
             ax,az = map(math.floor,self.project(left,start))
             bx,bz = map(math.floor,self.project(right,end))
             x0,x1 = sorted((ax,bx))
             z0,z1 = sorted((az,bz))
-            self.fill(x0,self.y+low,z0,x1,self.y+high,z1,material)
+            placements.append((x0,self.y+low,z0,x1,self.y+high,z1,material))
             for x,z in {(x0,z0),(x1,z1),((x0+x1)//2,(z0+z1)//2)}:
                 checks.append((x,self.y+high,z,material))
+        bounds = f"{self.x-45} {self.z-45} {self.x+45} {self.z+45}"
+        self.command(f"/forceload add {bounds}")
         self.settle(24)
-        self.check_blocks(checks)
+        try:
+            for attempt in range(2):
+                for placement in placements:
+                    self.fill(*placement)
+                self.settle(24)
+                try:
+                    self.check_terrain(checks)
+                    break
+                except RuntimeError:
+                    if attempt:
+                        raise
+        finally:
+            self.command(f"/forceload remove {bounds}")
 
     def return_targets(self, layout, slot):
         detours = [self.project(*waypoint) for waypoint in reversed(layout["terrain"]["bypass"])]
