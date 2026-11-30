@@ -50,10 +50,15 @@ launch() {
 }
 
 first="$run/$cohort-1"
-launch "$first"
+if [[ ! -s "$first/exit_status" ]]; then
+    launch "$first"
+fi
 attempts=("$first")
 if [[ $(cat "$first/exit_status") != 0 ]]; then
     retry="$run/$cohort-2"
+    if [[ $cohort == pilot ]]; then
+        workers=1
+    fi
     launch "$retry" --previous "$first"
     attempts+=("$retry")
 fi

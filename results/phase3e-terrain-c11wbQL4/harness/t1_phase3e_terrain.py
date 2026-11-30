@@ -4,6 +4,7 @@ import math
 import random
 
 from t1_dual_enclosure import EnclosureArena
+from t1_phase3e_pairs import PairedArena
 from t1_phase3e_repaired_scene import GroundRepairedArena
 from t1_v4 import bearing
 
@@ -70,6 +71,48 @@ class TerrainArena(GroundRepairedArena):
     def __init__(self, world, layer, effects=True):
         self.layer = layer
         super().__init__(world,effects=effects)
+
+    def check_blocks(self, blocks):
+        try:
+            return super().check_blocks(blocks)
+        except RuntimeError:
+            if not self.checking_ground:
+                raise
+        # Refill from a vantage point over each failing edge chunk. The pieces
+        # cover the pre-existing platform samples away from the scored corridor.
+        for x,y,z,material in blocks:
+            try:
+                PairedArena.check_materials(self,[(x,y,z,material)])
+                continue
+            except RuntimeError:
+                pass
+            x0,z0 = max(x-2,self.x-110),max(z-2,self.z-110)
+            x1,z1 = min(x+2,self.x+110),min(z+2,self.z+110)
+            self.command(f"/forceload add {x0} {z0} {x1} {z1}")
+            self.command("/gamerule fallDamage false")
+            self.command(f"/tp @p {x+.5} {min(self.y+32,240)} {z+.5}")
+            self.settle(48)
+            if material=="air":
+                self.fill(x0,self.y,z0,x1,255,z1,"air")
+            else:
+                self.fill(x0,y,z0,x1,y,z1,material)
+            self.settle(24)
+            PairedArena.check_materials(self,[(x,self.y-1,z,"grass_block")])
+            candidates = ("air","cave_air","void_air") if material=="air" else (material,)
+            condition = " ".join(f"unless block {x} {y} {z} minecraft:{kind}" for kind in candidates)
+            self.command("/clear @p minecraft:paper")
+            self.command("/give @p minecraft:paper 1")
+            self.command(f"/execute {condition} run clear @p minecraft:paper")
+            self.settle()
+            if not any(slot["type"].split(":")[-1]=="paper" for slot in self.info["inventory"].values()):
+                raise RuntimeError(f"Ground sample still failed near the loaded edge: {(x,y,z,material)}")
+            self.command("/clear @p minecraft:paper")
+            self.ground_repairs.append(dict(sample=[x,y,z],edge_chunk_reload=True,bounds=(x0,z0,x1,z1)))
+        spawn = self.native_spawn
+        self.command(f"/tp @p {spawn['x']} {spawn['y']} {spawn['z']} {spawn['yaw']} {spawn['pitch']}")
+        self.settle(8)
+        self.command("/gamerule fallDamage true")
+        print(f"Verified ground after edge chunk reload: {self.ground_repairs}",flush=True)
 
     def layout(self, seed, distance):
         if distance!=30:

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from t1_phase3e_odometry import ActionIntegrator
+from t1_phase3e_odometry import ActionIntegrator, motion_direction
 
 
 def read_rows(path):
@@ -76,31 +76,45 @@ def episode(folder, distance, seed, calibration):
     poses = np.array([[float(r[key]) for key in ("x","y","z","yaw")] for r in trace])
     integrator = ActionIntegrator(calibration["drag"],calibration["acceleration"])
     integrator.yaw = poses[0,3]
-    buckets = defaultdict(lambda:dict(steps=0,abs_error=0.,squared_error=0.,vector=np.zeros(2),max_yaw_error=0.))
-    drift = []
-    for before,after,action in zip(poses[:-1],poses[1:],actions,strict=True):
+    with_true_heading = np.zeros(2)
+    buckets = defaultdict(lambda:dict(steps=0,abs_error=0.,squared_error=0.,vector=np.zeros(2),
+                                       heading_vector=np.zeros(2),max_yaw_error=0.))
+    drift, yaw_events = [], []
+    for step,(before,after,action) in enumerate(zip(poses[:-1],poses[1:],actions,strict=True),1):
         previous = integrator.position.copy()
         integrator.step(action["yaw"],action["buttons"])
         predicted = integrator.position-previous
         actual = after[[0,2]]-before[[0,2]]
         residual = predicted-actual
+        with_true_heading = (calibration["drag"]*with_true_heading
+                             + calibration["acceleration"]*motion_direction(after[3],action["buttons"]))
         cause,yaw = step_cause(before,after,predicted,action,config["walls"])
+        if cause=="camera_yaw_mismatch":
+            restored = abs((after[3]-config["return_pose"]["yaw"]+180)%360-180)<.01
+            yaw_events.append(dict(step=step,commanded_yaw=action["yaw"],observed_yaw_before=before[3],
+                                   observed_yaw_after=after[3],yaw_residual=yaw,back_at_return_yaw=bool(restored)))
         values = buckets[cause]
         values["steps"] += 1
         values["abs_error"] += np.linalg.norm(residual)
         values["squared_error"] += np.dot(residual,residual)
         values["vector"] += residual
+        values["heading_vector"] += predicted-with_true_heading
         values["max_yaw_error"] = max(values["max_yaw_error"],yaw)
         drift.append(integrator.position-(after[[0,2]]-poses[0,[0,2]]))
     final = drift[-1]
     endpoint = float(np.linalg.norm(final))
     direction = final/max(endpoint,1e-12)
     rmse = math.sqrt(np.square(drift).sum(axis=1).mean())
-    summary = {cause:{**{key:float(value) for key,value in values.items() if key!="vector"},
-                      "final_error_contribution":float(values["vector"]@direction)} for cause,values in buckets.items()}
+    summary = {}
+    for cause,values in buckets.items():
+        summary[cause] = {key:float(value) for key,value in values.items() if key not in ("vector","heading_vector")}
+        summary[cause].update(final_error_contribution=float(values["vector"]@direction),
+                              heading_contribution=float(values["heading_vector"]@direction),
+                              motion_contribution=float((values["vector"]-values["heading_vector"])@direction))
     if not math.isclose(sum(row["final_error_contribution"] for row in summary.values()),endpoint,abs_tol=1e-6):
         raise ValueError("Per-cause endpoint projections do not sum to the total final error")
-    return dict(seed=seed,distance=distance,horizontal_rmse=rmse,final_error=endpoint,by_cause=summary)
+    return dict(seed=seed,distance=distance,horizontal_rmse=rmse,final_error=endpoint,
+                yaw_mismatches=yaw_events,by_cause=summary)
 
 
 def summarize(records):
@@ -116,18 +130,20 @@ def summarize(records):
             tables.append(dict(cohort=cohort,distance=distance,cause=cause,episodes=len(episodes),steps=n,
                 mean_step_error=sum(row["abs_error"] for row in items)/n,
                 step_error_rmse=math.sqrt(sum(row["squared_error"] for row in items)/n),
-                mean_signed_final_contribution=signed,max_yaw_error=max(row["max_yaw_error"] for row in items)))
+                mean_signed_final_contribution=signed,
+                mean_heading_contribution=sum(row["heading_contribution"] for row in items)/len(episodes),
+                mean_motion_contribution=sum(row["motion_contribution"] for row in items)/len(episodes),
+                max_yaw_error=max(row["max_yaw_error"] for row in items)))
     return tables
 
 
 def diagnose(args):
     calibration = json.loads(args.calibration.read_text())
     archived = [("calibration_holdout",30,seed,args.offline) for seed in calibration["test_seeds"]]
-    controls = [row for row in paired_traces(args.confirmation,"true_pose_closed_loop")
-                if row[1]==30 and row[3].parent.name=="visual"]
+    controls = list(paired_traces(args.confirmation,"true_pose_closed_loop"))
     integrated = list(paired_traces(args.odometry,"action_only_closed_loop"))
-    if (len(archived),len(controls),len(integrated))!=(15,30,120):
-        raise ValueError("Expected 15 archived holdouts, 30 paired controls, and 120 action-only trials")
+    if (len(archived),len(controls),len(integrated))!=(15,120,120):
+        raise ValueError("Expected 15 archived holdouts, 120 paired controls, and 120 action-only trials")
     records = []
     for cohort,distance,seed,folder in [*archived,*controls,*integrated]:
         record = dict(cohort=cohort,**episode(folder,distance,seed,calibration))
