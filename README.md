@@ -707,9 +707,13 @@ python3 -B "$terrain_run/harness/t1_phase3e_terrain_run.py" \
   --run "$terrain_run" --controller "$controller" --cohort pilot
 ```
 
-正式评测对应的 `--cohort evaluation` 使用已注册的四层各 30 场。累积漂移使用 `t1_phase3e_drift_run.py`，并用 `t1_phase3e_drift_plot.py` 将 `drift-results.json` 转成 PDF。动作积分误差从原执行动作与回程轨迹复算。
+正式评测对应的 `--cohort evaluation` 使用已注册的四层各 30 场。地形探针结束后，在已设置 `WORK` 的环境执行累积漂移评测和绘图。动作积分误差从原执行动作与回程轨迹复算。
 
 ```bash
+python3 -B "$drift_run/harness/t1_phase3e_drift_run.py" --run "$drift_run" \
+  --controller "$controller" --offline "$offline_gate_dir" --oracle-gate "$oracle_gate" \
+  --pointer-weights "$learned_goal_weights"
+python3 -B code/minemem/t1_phase3e_drift_plot.py "$drift_run/drift-results.json" "$drift_plot"
 python3 -B code/minemem/t1_phase3e_odometry_diagnosis.py \
   --calibration "$odometry_calibration" --offline "$archived_actions" \
   --confirmation "$confirmation_run" --odometry "$odometry_run" --output "$diagnosis_output"
