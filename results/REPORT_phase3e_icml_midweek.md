@@ -23,3 +23,7 @@
 | 20261203 | 108/108 | 16/30 | 30/60 | 58/60 | 30/30 |
 
 [训练与验证明细](phase3e-icml-junction-r64bqzjc/development-gates/metrics.json)
+
+## 100% 配对训练复核
+
+开发上限检查退出码为 1。 [开发日志](phase3e-icml-junction-r64bqzjc/development-augmented.log)
