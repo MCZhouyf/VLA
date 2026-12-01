@@ -244,7 +244,15 @@ def capture(arena, row, output):
     tail_start = len(poses)-TAIL-1
     if any(i >= tail_start for i in (*near,*distant)):
         raise RuntimeError("A pillar observation overlaps the final eight outbound frames")
-    frames = sorted(set(range(0,tail_start,STRIDE)) | set(near) | set(distant))
+    frames = set(range(0,tail_start,STRIDE)) | set(near) | set(distant)
+    if row.get("junction_dense"):
+        # Capture the approach and departure after both room observations.
+        centers = [i for i in range(max(near)+1,tail_start)
+                   if math.dist((poses[i][0],poses[i][2]),layout["corridor"]) <= 1.75]
+        if not centers:
+            raise RuntimeError("The recorded route never returned through the shared junction")
+        frames.update(j for i in centers for j in range(i-4,i+5) if 0 <= j < tail_start)
+    frames = sorted(frames)
     shared = poses[tail_start:tail_start+TAIL]+prefix
     for p in shared:
         geometry = dict(layout, return_pose=dict(zip(POSE_FIELDS,p,strict=True)))
@@ -300,6 +308,7 @@ def capture(arena, row, output):
 def collect(output, plan, worker, workers, limit, distances, previous):
     configure_rendering(output)
     cases = json.loads(plan.read_text())["cases"]
+    limit = limit if limit is not None else 1+max(row["ordinal"] for row in cases)
     completed = {int(path.stem) for root in previous
                  for path in (root/f"worker-{worker:03d}").glob("*.zip")}
     for split in SPLITS:
@@ -366,7 +375,7 @@ if __name__ == "__main__":
     parser.add_argument("--audit",nargs="+",type=Path)
     parser.add_argument("--worker",type=int)
     parser.add_argument("--workers",type=int)
-    parser.add_argument("--limit",type=int,choices=range(1,SCENES+1),default=SCENES)
+    parser.add_argument("--limit",type=int)
     parser.add_argument("--distances",type=int,nargs="+",choices=DISTANCES,default=DISTANCES)
     args = parser.parse_args()
     if args.formal is not None:
@@ -380,4 +389,6 @@ if __name__ == "__main__":
     else:
         if args.plan is None or args.worker is None or not 0 <= args.worker < args.workers <= 32:
             parser.error("Supply a plan and valid worker shard")
+        if args.limit is not None and args.limit < 1:
+            parser.error("The case limit must be positive")
         collect(args.output,args.plan,args.worker,args.workers,args.limit,args.distances,args.previous)

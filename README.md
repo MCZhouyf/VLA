@@ -760,6 +760,23 @@ python3 -B code/minemem/t1_phase3e_icml_plot.py --metrics "$icml_ratio/metrics.j
 
 [ICML 2027 方案](research/paperA_icml2027.md) · [启动记录与离线结果](results/REPORT_phase3e_icml_start.md)
 
+记忆依赖比例复核先用旧开发集跑 100% 条件。E4 选择已访问的目标格，经既有访问图取得前看航点，再以相对角度和距离训练跟随头。复核命令用 60 个新冻结孪生场景做最终测试，每个场景取三个遮挡岔口状态。旧曲线保留在开发记录。
+
+```bash
+python3 -B code/minemem/t1_phase3e_icml_holdout.py "$junction_run/plan.json" --excluded "${seed_inventories[@]}"
+bash code/minemem/t1_phase3e_icml_collect.sh "$junction_run"
+python3 -B code/minemem/t1_phase3e_icml_heads.py --data "$junction_run/development-data/examples.pt" \
+  --output "$junction_run/development-gates" --ratios 1 --groups E1 E4 --seeds 20261201 20261202 20261203
+python3 -B code/minemem/t1_phase3e_icml_data.py --train-plan "$stage_b/cache-plan.json" \
+  --train-cache "$stage_b/cache" --holdout "$swap/holdout-index.json" --holdout-cache "$swap/features-2" \
+  --room-weights "$no_anchor/room-head.pt" --base-examples "$junction_run/development-data/examples.pt" \
+  --augment-development --output "$junction_run/development-augmented-data"
+python3 -B code/minemem/t1_phase3e_icml_heads.py --data "$junction_run/development-augmented-data/examples.pt" \
+  --output "$junction_run/development-augmented-gates" --ratios 1 --groups E1 E4 --seeds 20261201 20261202 20261203
+bash code/minemem/t1_phase3e_icml_run.sh "$junction_run" "$stage_b" "$swap" "$compass_run" "$no_anchor/room-head.pt"
+python3 -B code/minemem/t1_phase3e_icml_plot.py --metrics "$junction_run/ratio-metrics.json" --output "$icml_figures"
+```
+
 在实验服务器上可每分钟检查两张评测卡、逐场结果和位姿诊断。监督脚本将最新状态写到 `latest.json`，有变化时追加到 `changes.jsonl`。漂移与零漂移按同一种子对照。指南针任务在漂移成功退出且 240 场结果齐全后启动，异常退出或缺少结果时等待复核。
 
 ```bash
@@ -2290,3 +2307,14 @@ ssh -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCoun
 ```
 
 跳板机模式才使用 `JOBD_URL=https://域名/jobd` 和 `LLM_BASE_URL=https://域名/v1`。
+
+## 开放世界可靠任务规划综述证据审计
+
+复核文件、筛选统计和公开一手来源记录位于 [survey_evidence_audit](survey_evidence_audit/report.md)。从已冻结的响应和人工编码重建账本、参考文献和矢量图：
+
+```bash
+python3 survey_evidence_audit/build_corpus.py
+python3 survey_evidence_audit/make_figures.py
+```
+
+制图使用 Matplotlib 和 Noto Sans CJK 字体。数据库和引文检索的复跑入口、统计口径及适用范围见 [检索方案](survey_evidence_audit/search_protocol.md)。

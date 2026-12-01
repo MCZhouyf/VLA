@@ -1,0 +1,566 @@
+{
+  "design": "icml-junction-twins-v2",
+  "rng_seed": 2026120101,
+  "excluded_worlds": 554,
+  "excluded_scenes": 2296,
+  "excluded_inventories": {
+    "seed-plan.json:7d89873c1300": "7d89873c130055f056ef0b8cced603175e93d11df7903c6b1389f0132a1764a9",
+    "seed-plan.json:b2920f608741": "b2920f6087415a740ae0eba1e952f3a98ece99235ad8c5634b6b0816290a1a97",
+    "seed-plan.json:b87ef234069d": "b87ef234069da43f12ec87af8166fd43b790339d070428da9802014eae4e8b8a",
+    "seed-plan.json:eeee425da68c": "eeee425da68c2e783186b31d0ad7ec35a1871ef3b4ed0c53406e1aea0daa6b86",
+    "seed-audit.json:53142905a0f1": "53142905a0f13f92d98b79191b80324b2faf2f41e100a91d8bad2530f63a9c45",
+    "seed-audit.json:1cdfaa23e288": "1cdfaa23e2880bb112273663f29a33907757dbc6eeb7fc9887326a63825ec388",
+    "seed-audit.json:be90263c9b11": "be90263c9b11eb20563703806735de1b6bd0c8c9586f6b8305efbe3651c02ecc",
+    "seed-audit.json:907b404de28d": "907b404de28dfc800ace2c93d7c11789370934db3b0141a0ca9680869f37752f",
+    "holdout-index.json:b96a4f765c20": "b96a4f765c20e6d69cf3491f78246aadaabc47323f7bb4e30a27c300ccef029a",
+    "cache-plan.json:2c87c8c65b63": "2c87c8c65b63c1b24825755333ecd68a0eeb347a7cebd4a5d25153e75698c7a0",
+    "dataset.jsonl:26071cd43605": "26071cd436057ce341f8fc8aa255b028415f0d677f3db20f88e65662e6c1842d",
+    "dataset.jsonl:bc01ace18b44": "bc01ace18b44df803dbd03355fdcecd3c5c5e56b70e9e72b21177edc55b17b65",
+    "dataset.jsonl:1d1ecf1d407c": "1d1ecf1d407c858c0af5d440d9fc368d840893aeeeec453b23567cb688d1d2e4",
+    "fixtures.json:0d7d0fcc5972": "0d7d0fcc5972a9dcf0da6b7fa2e177ab76fc65fb1c23326be8e28966b40c7638",
+    "fixtures.json:cfc26a39ff06": "cfc26a39ff068277007a4136e9787fb35eb12f9a973da41fdcfe48c70c44e461",
+    "fixtures.json:ee2eb5df2447": "ee2eb5df2447baba0c988f865beb9d1f67d0f6fd9f0a1bcff709971dd7be0168"
+  },
+  "cases": [
+    {
+      "seed": 2138885359,
+      "world": 21490000,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 0,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138811577,
+      "world": 21490001,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 1,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138818145,
+      "world": 21490002,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 2,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138836100,
+      "world": 21490003,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 3,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138893793,
+      "world": 21490004,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 4,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138831911,
+      "world": 21490005,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 5,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138872522,
+      "world": 21490006,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 6,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138801416,
+      "world": 21490007,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 7,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138854309,
+      "world": 21490008,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 8,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138887806,
+      "world": 21490009,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 9,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138816060,
+      "world": 21490010,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 10,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138891253,
+      "world": 21490011,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 11,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138862178,
+      "world": 21490012,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 12,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138828865,
+      "world": 21490013,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 13,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138878004,
+      "world": 21490014,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 14,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138855592,
+      "world": 21490015,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 15,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138891251,
+      "world": 21490016,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 16,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138893468,
+      "world": 21490017,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 17,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138851219,
+      "world": 21490018,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 18,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138897383,
+      "world": 21490019,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 19,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138815316,
+      "world": 21490020,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 20,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138832027,
+      "world": 21490021,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 21,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138870808,
+      "world": 21490022,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 22,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138800651,
+      "world": 21490023,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 23,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138809007,
+      "world": 21490024,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 24,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138836534,
+      "world": 21490025,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 25,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138845725,
+      "world": 21490026,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 26,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138809386,
+      "world": 21490027,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 27,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138855906,
+      "world": 21490028,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 28,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138862091,
+      "world": 21490029,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 29,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138850034,
+      "world": 21490030,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 30,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138825874,
+      "world": 21490031,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 31,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138844234,
+      "world": 21490032,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 32,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138840215,
+      "world": 21490033,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 33,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138877044,
+      "world": 21490034,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 34,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138818826,
+      "world": 21490035,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 35,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138819762,
+      "world": 21490036,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 36,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138890520,
+      "world": 21490037,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 37,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138810570,
+      "world": 21490038,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 38,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138857091,
+      "world": 21490039,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 39,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138832150,
+      "world": 21490040,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 40,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138886158,
+      "world": 21490041,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 41,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138833167,
+      "world": 21490042,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 42,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138850538,
+      "world": 21490043,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 43,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138840143,
+      "world": 21490044,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 44,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138837542,
+      "world": 21490045,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 45,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138806156,
+      "world": 21490046,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 46,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138856568,
+      "world": 21490047,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 47,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138865871,
+      "world": 21490048,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 48,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138833679,
+      "world": 21490049,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 49,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138867378,
+      "world": 21490050,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 50,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138861826,
+      "world": 21490051,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 51,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138819215,
+      "world": 21490052,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 52,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138890049,
+      "world": 21490053,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 53,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138838951,
+      "world": 21490054,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 54,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138850284,
+      "world": 21490055,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 55,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138813055,
+      "world": 21490056,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 56,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138898567,
+      "world": 21490057,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 57,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138818027,
+      "world": 21490058,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 58,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138863213,
+      "world": 21490059,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 59,
+      "junction_dense": true
+    }
+  ]
+}

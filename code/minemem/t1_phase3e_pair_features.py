@@ -102,11 +102,13 @@ def heldout_scene(row, vision):
 
 def encode(args):
     args.output.mkdir(exist_ok=True)
-    train = json.loads(args.train_plan.read_text())
-    training = [row for row in train["episodes"] if row["role"] in ("train","dart")
-                and row["group"] in (10,30,60,100) and row["selected_labels"] >= START_STATES]
-    local = Path(train["archive_cache"])
-    rows = [(row["scene_seed"],row,True) for row in training]
+    rows = []
+    if args.train_plan:
+        train = json.loads(args.train_plan.read_text())
+        training = [row for row in train["episodes"] if row["role"] in ("train","dart")
+                    and row["group"] in (10,30,60,100) and row["selected_labels"] >= START_STATES]
+        local = Path(train["archive_cache"])
+        rows = [(row["scene_seed"],row,True) for row in training]
     if args.holdout:
         heldout = json.loads(args.holdout.read_text())["archives"]
         rows.extend((row["seed"],row,False) for row in heldout)
@@ -130,8 +132,10 @@ def encode(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("checkpoint","train-plan","old-cache","output"):
+    for name in ("checkpoint","output"):
         parser.add_argument(f"--{name}",type=Path,required=True)
+    for name in ("train-plan","old-cache"):
+        parser.add_argument(f"--{name}",type=Path)
     parser.add_argument("--holdout",type=Path)
     parser.add_argument("--pool-side",type=int,choices=(2,4),default=2)
     parser.add_argument("--shard",type=int,choices=(0,1),required=True)
@@ -139,4 +143,6 @@ if __name__ == "__main__":
     args=parser.parse_args()
     if args.batch < 1:
         parser.error("Batch size must be positive")
+    if bool(args.train_plan)!=bool(args.old_cache) or not (args.train_plan or args.holdout):
+        parser.error("Supply a held-out index, a training plan with its old cache, or both")
     encode(args)

@@ -24,11 +24,16 @@ class Head(nn.Module):
         self.cell = nn.Sequential(nn.Linear(visual_size+5,64),nn.LayerNorm(64),nn.GELU())
         self.attention = nn.Linear(64,2)
         self.room = nn.Linear(64,1)
+        self.goal = nn.Linear(64,1)
         self.direction = nn.Sequential(nn.Linear(128+4,64),nn.GELU(),nn.Linear(64,8))
         self.action = nn.Sequential(nn.Linear(128+current_size+prior_size,96),nn.LayerNorm(96),
                                     nn.GELU(),nn.Linear(96,3))
-        self.follower = nn.Sequential(nn.Linear(2+current_size+prior_size,96),nn.LayerNorm(96),
-                                      nn.GELU(),nn.Linear(96,3))
+        self.follower = nn.Sequential(nn.Linear(3,64),nn.GELU(),nn.Linear(64,64),nn.GELU(),nn.Linear(64,3))
+
+    def follow(self, angle_distance):
+        angle,distance = angle_distance.unbind(dim=-1)
+        features = torch.stack((angle/180,torch.deg2rad(angle).sin(),distance.log1p()/4),dim=-1)
+        return self.follower(features)
 
     def forward(self, batch, group, probe=None):
         grid,geom,mask = (batch[key] for key in ("memory","geometry","mask"))
@@ -50,22 +55,33 @@ class Head(nn.Module):
         current, prior = batch["current"],batch["prior"]
         room = self.room(side_memory).squeeze(-1)
         direction = self.direction(torch.cat((memory,current[:,-4:]),dim=-1))
-        if group=="E4":
-            goal = batch["room"] if self.training else room.argmax(dim=-1)
-            goal = F.one_hot(goal,2).float()
-            if probe=="remove_memory":
-                goal = torch.zeros_like(goal)
-            action = self.follower(torch.cat((current,prior,goal),dim=-1))
-        else:
+        if group!="E4":
             action = self.action(torch.cat((current,prior,memory),dim=-1))
-        return dict(action=action,room=room,target_direction=direction)
+            return dict(action=action,room=room,target_direction=direction)
+
+        goal_logits = self.goal(values).squeeze(-1).masked_fill(~mask,-torch.inf)
+        if probe=="remove_memory":
+            goal_logits = torch.zeros_like(goal_logits).masked_fill(~mask,-torch.inf)
+        index = torch.arange(len(goal_logits))
+        predicted = goal_logits.argmax(dim=-1)
+        oracle = batch["goal_cell"]
+        relative = batch["relative_cells"][index,oracle if self.training else predicted]
+        if probe=="rotate_pose_90":
+            angle,distance = relative.unbind(dim=-1)
+            relative = torch.stack(((angle+270).remainder(360)-180,distance),dim=-1)
+        if probe=="remove_memory":
+            relative = torch.zeros_like(relative)
+        return dict(action=self.follow(relative),room=room,target_direction=direction,goal=goal_logits,
+                    predicted_slot=batch["cell_slot"][index,predicted],
+                    predicted_angle=relative[:,0],
+                    oracle_action=self.follow(batch["relative_cells"][index,oracle]))
 
 
 def collate(rows):
     batch = {key:torch.stack([r[key] for r in rows]) for key in ("current","prior")}
-    for key in ("action","room","target_direction"):
+    for key in ("action","room","target_direction","goal_cell"):
         batch[key] = torch.as_tensor([r[key] for r in rows],dtype=torch.long)
-    for key in ("memory","geometry"):
+    for key in ("memory","geometry","relative_cells","cell_slot"):
         batch[key] = pad_sequence([r[key] for r in rows],batch_first=True)
     lengths = [len(r["memory"]) for r in rows]
     width = max(lengths)
@@ -101,7 +117,7 @@ def interval(numerator,denominator):
 
 
 @torch.inference_mode()
-def evaluate(model, rows, group, split):
+def evaluate(model, rows, group, split, *, probes=True):
     model.eval()
     predictions = []
     for start in range(0,len(rows),32):
@@ -110,14 +126,21 @@ def evaluate(model, rows, group, split):
         standard = model(batch,group)
         original = standard["action"].softmax(dim=-1)
         counterfactual = {}
-        for probe in PROBES:
+        for probe in PROBES if probes else ():
             distribution = model(batch,group,probe)["action"].softmax(dim=-1)
             counterfactual[probe] = (distribution.argmax(dim=-1),.5*(distribution-original).abs().sum(dim=-1))
         for i,r in enumerate(examples):
             row = {key:r[key] for key in ("seed","world","room","dependent","state_index","action","target_direction")}
-            row.update(split=split,predicted_action=int(standard["action"][i].argmax()),
-                       predicted_room=int(standard["room"][i].argmax()),
-                       predicted_direction=int(standard["target_direction"][i].argmax()))
+            row.update(split=split,predicted_action=int(standard["action"][i].argmax()))
+            if group=="E4":
+                row.update(oracle_action=int(standard["oracle_action"][i].argmax()),
+                           oracle_angle_deg=float(batch["relative_cells"][i,batch["goal_cell"][i],0]),
+                           predicted_cell=int(standard["goal"][i].argmax()),goal_cell=r["goal_cell"],
+                           predicted_room=int(standard["predicted_slot"][i]),
+                           predicted_direction=round(float(standard["predicted_angle"][i])/45)%8)
+            else:
+                row.update(predicted_room=int(standard["room"][i].argmax()),
+                           predicted_direction=int(standard["target_direction"][i].argmax()))
             row["probes"] = {probe:dict(action=int(labels[i]),total_variation=float(tv[i]))
                              for probe,(labels,tv) in counterfactual.items()}
             predictions.append(row)
@@ -139,7 +162,19 @@ def evaluate(model, rows, group, split):
             goal_twin_flip=interval(sum(a["predicted_room"]!=b["predicted_room"] for a,b in pairs),len(pairs)),
             probes={probe:dict(argmax_changed=interval(sum(r["probes"][probe]["action"]!=r["predicted_action"] for r in part),count),
                               mean_total_variation=sum(r["probes"][probe]["total_variation"] for r in part)/max(1,count))
-                    for probe in PROBES})
+                    for probe in PROBES if probes})
+        if group=="E4":
+            wins = sum(r["oracle_action"]==r["action"] for r in part)
+            metrics[key].update(oracle_action_accuracy=interval(wins,count),
+                                oracle_both_correct=interval(sum(a["oracle_action"]==a["action"] and
+                                                                 b["oracle_action"]==b["action"] for a,b in pairs),len(pairs)),
+                                oracle_twin_flip=interval(sum(a["oracle_action"]!=b["oracle_action"] for a,b in pairs),len(pairs)))
+        per_scene = defaultdict(list)
+        for a,b in pairs:
+            per_scene[a["seed"]].append((a,b))
+        consistent = sum(all(a["predicted_action"]==a["action"] and b["predicted_action"]==b["action"] for a,b in items)
+                         for items in per_scene.values())
+        metrics[key]["scenes_both_actions_correct_at_all_states"] = interval(consistent,len(per_scene))
     return metrics,predictions
 
 
@@ -155,7 +190,7 @@ def fit(args):
     with (args.output/"predictions.jsonl").open("x") as predictions:
         for seed in args.seeds:
             for ratio in args.ratios:
-                for group in GROUPS:
+                for group in args.groups:
                     torch.manual_seed(seed)
                     model = Head(first["memory"].shape[1],len(first["current"]),len(first["prior"]))
                     optim = torch.optim.AdamW(model.parameters(),lr=.001)
@@ -166,7 +201,9 @@ def fit(args):
                             batch["prior"] *= (torch.rand(len(batch["prior"]),1)>=.5)
                         output = model(batch,group)
                         loss = F.cross_entropy(output["action"],batch["action"])
-                        if group!="E1":
+                        if group=="E4":
+                            loss = loss+F.cross_entropy(output["goal"],batch["goal_cell"])
+                        elif group!="E1":
                             loss = loss+F.cross_entropy(output["room"],batch["room"])+F.cross_entropy(
                                 output["target_direction"],batch["target_direction"])
                         optim.zero_grad(set_to_none=True)
@@ -175,6 +212,9 @@ def fit(args):
                     label = f"{seed}/{ratio:g}/{group}"
                     results[label] = dict(samples=Counter(f"{r['role']}/{'junction' if r['dependent'] else 'corridor'}"
                                                            for r in sample),metrics={})
+                    seen = {(r["seed"],r["state_index"],r["room"]):r for r in sample if r["dependent"]}
+                    train_metrics,_ = evaluate(model,list(seen.values()),group,"train",probes=False)
+                    results[label]["metrics"]["train"] = train_metrics
                     for split,part in dev.items():
                         metrics,items = evaluate(model,part,group,split)
                         results[label]["metrics"][split] = metrics
@@ -191,11 +231,12 @@ if __name__=="__main__":
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--ratios",type=float,nargs="+",default=(.05,))
     parser.add_argument("--seeds",type=int,nargs="+",default=(20261201,))
+    parser.add_argument("--groups",choices=GROUPS,nargs="+",default=GROUPS)
     parser.add_argument("--updates",type=int,default=400)
     parser.add_argument("--batch",type=int,default=32)
     parser.add_argument("--threads",type=int,default=4)
     args = parser.parse_args()
-    if args.updates<1 or args.batch<1 or any(not 0<ratio<1 for ratio in args.ratios):
-        parser.error("Supply a positive training size and ratios between zero and one")
+    if args.updates<1 or args.batch<1 or any(not 0<ratio<=1 for ratio in args.ratios):
+        parser.error("Supply a positive training size and ratios in (0, 1]")
     torch.set_num_threads(args.threads)
     fit(args)
