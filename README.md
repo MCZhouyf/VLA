@@ -732,6 +732,17 @@ bash "$repair_run/harness/t1_phase3e_terrain_repair_run.sh" "$repair_run" "$terr
 
 [自然地形控制诊断与修复](results/REPORT_phase3e_terrain_repair.md)
 
+用归档轨迹复算学习航点和越障成对结果。训练样本审计同时需要训练节点上的本地 ZIP 缓存，主机路径记录在越障运行的 `archive-stage.log`。
+
+```bash
+python3 -B code/minemem/t1_phase3e_pointer_trace_audit.py --run "$pointer_run" --output "$pointer_audit"
+python3 -B code/minemem/t1_phase3e_terrain_jump_audit.py training --run "$repair_run" --output "$train_audit"
+python3 -B code/minemem/t1_phase3e_terrain_jump_audit.py paired --run "$repair_run" --baseline "$terrain_run" \
+  --pairs "$pair_table" --output "$pair_metrics"
+```
+
+[12 月 1 日进展归档](results/REPORT_phase3e_status_20261201.md)
+
 ## 研究交接总报告
 
 完整阶段事实、证据边界、原始结果索引和接手复核命令见

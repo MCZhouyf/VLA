@@ -1,0 +1,144 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[02:01:08] tokenizer_type: qwen2_vl                        action_mapping.py:356
+[02:01:09] bases: [10, 3, 3, 3, 2, 2, 2, 2, 2, 2, 21, 21], action_mapping.py:357
+           camera_mu: 20, n_camera_bins: 21,                                    
+           camera_binsize: 1                                                    
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:06<00:20,  6.69s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:13<00:13,  6.73s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:20<00:06,  6.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:23<00:00,  5.20s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:23<00:00,  5.76s/it]
+update=10 samples=40 loss=0.00170
+update=20 samples=80 loss=0.49179
+update=30 samples=120 loss=0.26612
+update=40 samples=160 loss=0.00325
+update=50 samples=200 loss=0.40766
+update=60 samples=240 loss=0.01472
+update=70 samples=280 loss=0.12878
+update=80 samples=320 loss=0.05937
+update=90 samples=360 loss=0.01574
+update=100 samples=400 loss=0.38637
+update=110 samples=440 loss=0.06683
+update=120 samples=480 loss=0.01278
+update=130 samples=520 loss=0.03585
+update=140 samples=560 loss=0.01797
+update=150 samples=600 loss=0.36000
+update=160 samples=640 loss=0.02247
+update=170 samples=680 loss=0.02323
+update=180 samples=720 loss=0.79828
+update=190 samples=760 loss=0.24119
+update=200 samples=800 loss=0.05019
+update=210 samples=840 loss=0.22184
+update=220 samples=880 loss=0.01747
+update=230 samples=920 loss=0.33838
+update=240 samples=960 loss=0.37627
+update=250 samples=1000 loss=0.19824
+validation update=250 loss=0.097860 accuracy=0.984312
+update=260 samples=1040 loss=0.02565
+update=270 samples=1080 loss=0.00995
+update=280 samples=1120 loss=0.00700
+update=290 samples=1160 loss=0.01400
+update=300 samples=1200 loss=0.00508
+update=310 samples=1240 loss=0.02318
+update=320 samples=1280 loss=0.39127
+update=330 samples=1320 loss=0.20446
+update=340 samples=1360 loss=0.35668
+update=350 samples=1400 loss=0.33960
+update=360 samples=1440 loss=0.03798
+update=370 samples=1480 loss=0.01430
+update=380 samples=1520 loss=0.39293
+update=390 samples=1560 loss=0.40863
+update=400 samples=1600 loss=0.00998
+update=410 samples=1640 loss=0.01530
+update=420 samples=1680 loss=0.55421
+update=430 samples=1720 loss=0.02493
+update=440 samples=1760 loss=0.02366
+update=450 samples=1800 loss=0.03802
+update=460 samples=1840 loss=0.00891
+update=470 samples=1880 loss=0.21190
+update=480 samples=1920 loss=0.38880
+update=490 samples=1960 loss=0.01373
+update=500 samples=2000 loss=0.26906
+validation update=500 loss=0.072098 accuracy=0.984102
+update=510 samples=2040 loss=0.10884
+update=520 samples=2080 loss=0.02260
+update=530 samples=2120 loss=0.30053
+update=540 samples=2160 loss=0.12553
+update=550 samples=2200 loss=0.63527
+update=560 samples=2240 loss=0.01000
+update=570 samples=2280 loss=0.03374
+update=580 samples=2320 loss=0.27994
+update=590 samples=2360 loss=0.01512
+update=600 samples=2400 loss=0.11589
+update=610 samples=2440 loss=0.15270
+update=620 samples=2480 loss=0.19019
+update=630 samples=2520 loss=0.02568
+update=640 samples=2560 loss=0.20711
+update=650 samples=2600 loss=0.22708
+update=660 samples=2640 loss=0.31906
+update=670 samples=2680 loss=0.01045
+update=680 samples=2720 loss=0.01531
+update=690 samples=2760 loss=0.22160
+update=700 samples=2800 loss=0.01396
+update=710 samples=2840 loss=0.01033
+update=720 samples=2880 loss=0.00735
+update=730 samples=2920 loss=0.41908
+update=740 samples=2960 loss=0.00899
+update=750 samples=3000 loss=0.01479
+validation update=750 loss=0.069181 accuracy=0.984242
+update=760 samples=3040 loss=0.29626
+update=770 samples=3080 loss=0.02306
+update=780 samples=3120 loss=0.24264
+update=790 samples=3160 loss=0.23054
+update=800 samples=3200 loss=0.27524
+update=810 samples=3240 loss=0.24312
+update=820 samples=3280 loss=0.05455
+update=830 samples=3320 loss=0.12128
+update=840 samples=3360 loss=0.19920
+update=850 samples=3400 loss=0.21114
+update=860 samples=3440 loss=0.02615
+update=870 samples=3480 loss=0.03493
+update=880 samples=3520 loss=0.22264
+update=890 samples=3560 loss=0.01420
+update=900 samples=3600 loss=0.00540
+update=910 samples=3640 loss=0.02215
+update=920 samples=3680 loss=0.01697
+update=930 samples=3720 loss=0.02054
+update=940 samples=3760 loss=0.02121
+update=950 samples=3800 loss=0.00881
+update=960 samples=3840 loss=0.00271
+update=970 samples=3880 loss=0.00342
+update=980 samples=3920 loss=0.00289
+update=990 samples=3960 loss=0.00365
+update=1000 samples=4000 loss=0.08241
+validation update=1000 loss=0.069068 accuracy=0.984277
+update=1010 samples=4040 loss=0.42830
+update=1020 samples=4080 loss=0.03107
+update=1030 samples=4120 loss=0.17191
+update=1040 samples=4160 loss=0.01663
+update=1050 samples=4200 loss=0.01481
+update=1060 samples=4240 loss=0.02176
+update=1070 samples=4280 loss=0.01236
+update=1080 samples=4320 loss=0.02554
+update=1090 samples=4360 loss=0.35122
+update=1100 samples=4400 loss=0.05184
+update=1110 samples=4440 loss=0.18421
+update=1120 samples=4480 loss=0.24918
+update=1130 samples=4520 loss=0.04554
+update=1140 samples=4560 loss=0.27167
+update=1150 samples=4600 loss=0.22950
+update=1160 samples=4640 loss=0.01393
+update=1170 samples=4680 loss=0.00810
+update=1180 samples=4720 loss=0.00669
+update=1190 samples=4760 loss=0.00552
+update=1200 samples=4800 loss=0.00839
+validation update=1200 loss=0.074746 accuracy=0.984663
+{
+  "updates": 1200,
+  "supervised_examples": 4800,
+  "elapsed_seconds": 7893.019258711487,
+  "first_update_loss": 0.553987550578313,
+  "last_update_loss": 0.00838927092263475,
+  "peak_allocated_mib": 21121.5078125,
+  "stopped_at_budget": false
+}
