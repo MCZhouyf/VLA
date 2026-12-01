@@ -41,3 +41,13 @@
 | water/validation | 6 | 2213 | 84 |
 
 [索引校验](phase3e-terrain-repair-3DskxJQe/index/summary.json)
+
+## 地形配对复测
+
+| 地形 | 原 7B | 修复后 7B | 成功增量 | 修复后 Wilson 95% 区间 | 跳跃 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| elevation | 0/30 | 0/30 | +0 | 0.0%–11.4% | 0 |
+| steps | 0/30 | 0/30 | +0 | 0.0%–11.4% | 0 |
+| water | 0/30 | 0/30 | +0 | 0.0%–11.4% | 0 |
+
+[逐场配对数据](phase3e-terrain-repair-3DskxJQe/post-repair-pairs.csv) · [终止及配对统计](phase3e-terrain-repair-3DskxJQe/post-repair-results.json)
