@@ -26,10 +26,15 @@ def sweep(args):
               "--fixtures",str(run/"frozen/fixtures.json"),"--batch","3","--oracle-gate",str(args.oracle_gate),
               "--offline-gate",str(offline),"--metrics",str(gate)]
     is_odometry = args.odometry_calibration is not None
+    if args.compass_yaw and not is_odometry:
+        raise ValueError("Compass yaw requires action-integration calibration")
+    if args.compass_yaw:
+        common.append("--compass-yaw")
+    odometry_name = "odometry-compass" if args.compass_yaw else "odometry"
     schedule = ([(distance,None,None) for distance in DISTANCES] if is_odometry else
                 [(distance,position,yaw) for distance in DISTANCES for position,yaw in LEVELS])
     def label(position, yaw):
-        return "odometry" if is_odometry else f"sigma-{position:g}-{yaw:g}"
+        return odometry_name if is_odometry else f"sigma-{position:g}-{yaw:g}"
 
     def lane(gpu, jobs):
         for distance,position,yaw in jobs:
@@ -56,7 +61,7 @@ def sweep(args):
         for job in jobs:
             job.result()
     verify(run)
-    destination = "odometry-results.json" if is_odometry else "pose-results.json"
+    destination = f"{odometry_name}-results.json" if is_odometry else "pose-results.json"
     save_or_verify(run/destination,[json.loads((run/f"{label(p,y)}-d{d}.json").read_text()) for d,p,y in schedule])
 
 
@@ -65,4 +70,5 @@ if __name__ == "__main__":
     for name in ("run","controller","offline","oracle-gate"):
         parser.add_argument(f"--{name}",type=Path,required=True)
     parser.add_argument("--odometry-calibration",type=Path)
+    parser.add_argument("--compass-yaw",action="store_true")
     sweep(parser.parse_args())

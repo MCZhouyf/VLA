@@ -12,14 +12,17 @@ import matplotlib.pyplot as plt
 
 def chart(results, output):
     groups = json.loads(results.read_text())
+    distances = sorted({r["distance"] for r in groups})
+    if not distances:
+        raise ValueError("No completed drift groups to plot")
     figure,panels = plt.subplots(1,2,sharey=True,figsize=(8.5,3.85),layout="constrained")
     axes = panels[0],panels[1]
     fields = ("median_endpoint_horizontal_error","median_endpoint_yaw_error")
     labels = ("Median endpoint translation error (blocks)","Median endpoint heading error (degrees)")
     for ax,field,label in zip(axes,fields,labels,strict=True):
-        for distance in (10,30,60,100):
+        for distance in distances:
             series = sorted((r for r in groups if r["distance"]==distance),key=lambda r:r["position_increment_sigma"])
-            if len(series)!=4 or any(r["n"]!=30 for r in series):
+            if len(series)!=4 or len({r["position_increment_sigma"] for r in series})!=4 or any(r["n"]!=30 for r in series):
                 raise ValueError("Supply the complete paired drift sweep")
             x = [r[field] for r in series]
             rate = [r["successes"]/r["n"] for r in series]

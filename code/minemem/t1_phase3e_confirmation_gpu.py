@@ -203,6 +203,7 @@ def main():
     entry.add_argument("--pose-drift",nargs=2,type=float,metavar=("BLOCKS","DEGREES"))
     entry.add_argument("--drift-pointer-weights",type=Path)
     entry.add_argument("--odometry-calibration",type=Path)
+    entry.add_argument("--compass-yaw",action="store_true")
     if "--help" not in sys.argv[1:]:
         options,rest=entry.parse_known_args()
         if options.mode=="terrain":
@@ -234,6 +235,8 @@ def main():
 
                 evaluator.FirstArrivalArena=arena_for_world
             args=parse_args(rest)
+            if options.compass_yaw and not options.odometry_calibration:
+                entry.error("Compass yaw requires a translation calibration")
             if options.pose_drift:
                 from t1_phase3e_drift import install_drift
 
@@ -249,7 +252,8 @@ def main():
 
                 if options.pose_noise or options.repaired_scene:
                     entry.error("Action-only odometry uses the original scene and its registered ground repair")
-                install_odometry(evaluator,args.output,options.odometry_calibration,options.ground_repair_world)
+                install_odometry(evaluator,args.output,options.odometry_calibration,options.ground_repair_world,
+                                 compass_yaw=options.compass_yaw)
             evaluator.run(args)
             return
     parser=argparse.ArgumentParser(description=__doc__)

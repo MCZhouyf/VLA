@@ -13,6 +13,7 @@ from t1_phase3e_drift import LEVELS
 
 
 DISTANCES = (30,10,60,100)
+ICML_DISTANCES = (30,100)
 
 
 def summary(distance, sigmas, rows):
@@ -37,8 +38,13 @@ def work(args):
     digest = (run/"pointer-digest.sha256").read_text().split()[0]
     if hashlib.sha256(args.pointer_weights.read_bytes()).hexdigest()!=digest:
         raise ValueError("The baseline learned goal checkpoint has changed")
-    by_distance = {d:[row["seed"] for row in plan["cases"] if row["distance"]==d] for d in DISTANCES}
-    schedule = [(d,level) for d in DISTANCES for level in LEVELS]
+    by_distance = {d:[row["seed"] for row in plan["cases"] if row["distance"]==d] for d in args.distances}
+    if len(by_distance)!=len(args.distances) or any(len(set(seeds))!=30 or len(seeds)!=30
+                                                    for seeds in by_distance.values()):
+        raise ValueError("Each selected distance must have 30 distinct registered scenarios")
+    schedule = [(d,level) for d in args.distances for level in LEVELS]
+    save_or_verify(run/"drift-schedule.json",dict(distances=list(args.distances),levels=[list(level) for level in LEVELS],
+                                                 episodes=sum(len(by_distance[d]) for d,_ in schedule)))
     common = ["--training-run",str(args.controller),"--room-weights",str(args.offline/"room-head.pt"),
               "--drift-pointer-weights",str(args.pointer_weights),"--fixtures",str(run/"frozen/fixtures.json"),
               "--batch","3","--oracle-gate",str(args.oracle_gate),"--offline-gate",str(args.offline/"offline_gate.json"),
@@ -74,4 +80,5 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("run","controller","offline","oracle-gate","pointer-weights"):
         parser.add_argument(f"--{name}",type=Path,required=True)
+    parser.add_argument("--distances",type=int,nargs="+",choices=DISTANCES,default=ICML_DISTANCES)
     work(parser.parse_args())

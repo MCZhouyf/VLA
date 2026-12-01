@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "train/train/30/junction": 44,
+    "train/train/30/corridor": 92,
+    "train/train/60/junction": 36,
+    "train/train/60/corridor": 54,
+    "train/train/100/junction": 28,
+    "train/train/100/corridor": 40,
+    "train/dart/30/junction": 16,
+    "train/dart/30/corridor": 33,
+    "train/dart/60/junction": 12,
+    "train/dart/60/corridor": 20,
+    "train/dart/100/junction": 10,
+    "train/dart/100/corridor": 9,
+    "validation/validation/30/junction": 30,
+    "validation/validation/30/corridor": 120,
+    "test/test/30/junction": 60,
+    "test/test/30/corridor": 240
+  },
+  "sha256": {
+    "train_plan": "2c87c8c65b63c1b24825755333ecd68a0eeb347a7cebd4a5d25153e75698c7a0",
+    "holdout": "b96a4f765c20e6d69cf3491f78246aadaabc47323f7bb4e30a27c300ccef029a",
+    "room_weights": "82912f2ecf5fc1478c6a6269b28dacd628d4577b1761367e856766ff0c03fd37"
+  },
+  "action_classes": [
+    "forward",
+    "left",
+    "right"
+  ],
+  "junction_radius": 1.0,
+  "dependent_state": "outbound revisit at hidden junction",
+  "identical_current_features_for_twins": true
+}

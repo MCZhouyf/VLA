@@ -11,7 +11,7 @@ from t1_respawn import record_config
 from t1_trained_eval import ControlTrace
 
 
-def install_odometry(evaluator, output, calibration, ground_repair_world=None):
+def install_odometry(evaluator, output, calibration, ground_repair_world=None, *, compass_yaw=False):
     parameters = json.loads(Path(calibration).read_text())
     integration_keys = ("drag","acceleration")
     settings = {key:parameters[key] for key in integration_keys}
@@ -27,6 +27,8 @@ def install_odometry(evaluator, output, calibration, ground_repair_world=None):
 
         def outward(self, layout, trace):
             self.integrator = ActionIntegrator(**settings)
+            if compass_yaw:
+                self.integrator.yaw = float(self.info["player_pos"]["yaw"])
             self.mapping = True
             try:
                 return super().outward(layout,trace)
@@ -44,12 +46,16 @@ def install_odometry(evaluator, output, calibration, ground_repair_world=None):
         def navigation_step(self, action):
             valid = super().navigation_step(action)
             if self.mapping or isinstance(self.trace,ControlTrace):
-                self.info["estimated_pose"] = self.integrator.step(float(action["camera"][1]),action)
+                measured = float(self.info["player_pos"]["yaw"]) if compass_yaw else None
+                self.info["estimated_pose"] = self.integrator.step(float(action["camera"][1]),action,
+                                                                  measured_yaw=measured)
             return valid
 
         def restore_return_pose(self, config):
             super().restore_return_pose(config)
             if self.integrator is not None:
+                if compass_yaw:
+                    self.integrator.yaw = float(self.info["player_pos"]["yaw"])
                 self.info["estimated_pose"] = self.estimate()
 
     class OriginalArena(ActionPoseArena,evaluator.FirstArrivalArena):
@@ -89,7 +95,8 @@ def install_odometry(evaluator, output, calibration, ground_repair_world=None):
 
         def report(self):
             return dict(samples=self.samples,horizontal_rmse=math.sqrt(self.position_squared/self.samples),
-                        yaw_rmse=math.sqrt(self.yaw_squared/self.samples))
+                        yaw_rmse=math.sqrt(self.yaw_squared/self.samples),
+                        heading_source="game_compass" if compass_yaw else "camera_command")
 
     run_seed = evaluator.run_seed
 

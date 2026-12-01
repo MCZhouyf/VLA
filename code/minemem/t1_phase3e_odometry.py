@@ -27,8 +27,9 @@ class ActionIntegrator:
         self.velocity = np.zeros(2)
         self.yaw = 0.
 
-    def step(self, camera_yaw, buttons):
-        self.yaw = (self.yaw+camera_yaw+180)%360-180
+    def step(self, camera_yaw, buttons, *, measured_yaw=None):
+        heading = self.yaw + camera_yaw if measured_yaw is None else measured_yaw
+        self.yaw = (heading+180)%360-180
         self.velocity = self.drag*self.velocity+self.acceleration*motion_direction(self.yaw,buttons)
         self.position = self.position+self.velocity
         return float(self.position[0]),float(self.position[1]),self.yaw
