@@ -6,6 +6,8 @@
 
 第一轮 7B 越障配对复测已收齐 90 场。高差、台阶、浅水各为 0/30，执行跳跃均为 0。地形工作转入附录。累积漂移运行长度改为 30、100 格，每档三种漂移强度和零漂移，共 240 场。指南针航位推算在累积漂移之后运行，使用相同冻结场景的 10、30、60、100 格各 30 场。首次漂移启动在导入冻结源码时退出，补齐环境后已下发两条 30 格 GPU 任务。 [完整越障配对结果](phase3e-terrain-repair-3DskxJQe/post-repair-results.json) · [漂移启动记录](phase3e-drift-TFZpjO1g/import-recovery/gpu.log) · [240 场调度清单](phase3e-drift-TFZpjO1g/drift-schedule.json) · [指南针队列](phase3e-compass-anaJ3LAk/progress)
 
+[30 格完整结果与 100 格进度快照](phase3e-icml-20261201/drift-snapshot-154715/REPORT.md)
+
 ## 指南针航位推算回放
 
 用原动作积分闭环记录的已执行动作回放 120 场。两种回放共享平移校准、初始对齐和执行动作。指南针组每步读取游戏的实际偏航。该指标为旧轨迹的离线位置误差，单独的闭环信息由队列任务产生。
