@@ -103,3 +103,7 @@ T3 和新增对照在地形探针结果出来后安排。
 - 树木归入组合地形加难。
 
 [配对统计与区间](phase3e-terrain-c11wbQL4/terrain-results.json) · [脚本逐场评分](phase3e-terrain-c11wbQL4/evaluation-script.csv) · [7B 逐场评分](phase3e-terrain-c11wbQL4/evaluation-7b.csv)
+
+## 累积漂移运行状态
+
+运行以状态 1 退出。 [运行日志](phase3e-drift-TFZpjO1g/gpu.log)
