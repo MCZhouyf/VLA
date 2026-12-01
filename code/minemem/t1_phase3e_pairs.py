@@ -311,10 +311,29 @@ def collect(output, plan, worker, workers, limit, distances, previous, ground_re
     limit = limit if limit is not None else 1+max(row["ordinal"] for row in cases)
     arena_type = PairedArena
     if ground_repair:
-        from t1_phase3e_repaired_scene import GroundRepairedArena
+        from t1_phase3e_repaired_scene import GroundRepairedArena, matches_block
 
         class GroundRepairedPair(GroundRepairedArena,PairedArena):
-            pass
+            def check_blocks(self, blocks):
+                try:
+                    return super().check_blocks(blocks)
+                except RuntimeError:
+                    if not self.checking_ground:
+                        raise
+                    failed = [sample for sample in blocks if not matches_block(self,sample)]
+                    if not failed or any(material!="air" or max(abs(x-self.x),abs(z-self.z))!=110
+                                         for x,_,z,material in failed):
+                        raise
+                    for x,y,z,_ in failed:
+                        # Include the columns outside the platform edge that can refill the sample.
+                        self.command(f"/forceload add {x-8} {z-8} {x+8} {z+8}")
+                        self.settle(24)
+                        for top in range(255,self.y-1,-32):
+                            self.fill(x-8,max(self.y,top-31),z-8,x+8,top,z+8,"air")
+                        self.ground_repairs.append(dict(sample=[x,y,z],edge_buffer=8))
+                    self.settle(48)
+                    PairedArena.check_materials(self,blocks)
+                    print(f"Verified ground after edge clearance: {failed}",flush=True)
 
         arena_type = GroundRepairedPair
     completed = {int(path.stem) for root in previous
