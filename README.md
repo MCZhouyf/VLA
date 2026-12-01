@@ -755,7 +755,6 @@ python3 -B code/minemem/t1_phase3e_icml_data.py --train-plan "$stage_b/cache-pla
 python3 -B code/minemem/t1_phase3e_icml_heads.py --data "$icml_data/examples.pt" --output "$icml_pilot" --ratios .05
 python3 -B code/minemem/t1_phase3e_icml_heads.py --data "$icml_data/examples.pt" --output "$icml_ratio" \
   --ratios .01 .05 .20 .50 --seeds 20261201 20261202 20261203
-python3 -B code/minemem/t1_phase3e_icml_plot.py --metrics "$icml_ratio/metrics.json" --output "$icml_figures"
 ```
 
 [ICML 2027 方案](research/paperA_icml2027.md) · [启动记录与离线结果](results/REPORT_phase3e_icml_start.md)

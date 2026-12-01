@@ -196,8 +196,14 @@ def audit_cases(cases):
     pairs = {}
     for r in cases:
         if r["split"]=="test":
-            pairs.setdefault((r["seed"],r["dependent"],r["state_index"]),{})[r["room"]]=r
+            key = (r["seed"],r["dependent"],r["state_index"])
+            entry = pairs.setdefault(key,{})
+            if r["room"] in entry:
+                raise ValueError(f"Repeated twin arm for {key}")
+            entry[r["room"]] = r
     for items in pairs.values():
+        if set(items)!={0,1}:
+            raise ValueError("Every test state needs both material assignments")
         a,b = items[0],items[1]
         if not torch.equal(a["current"],b["current"]) or not torch.equal(a["prior"],b["prior"]):
             raise ValueError("Material exchange changed the current input to the policy")
@@ -264,6 +270,10 @@ def prepare(args):
                 item.update(split="train",role="train")
         cases.extend(examples)
     counts = audit_cases(cases)
+    if args.fresh_holdout:
+        coverage = Counter(row["seed"] for row in cases if row["split"]=="test" and row["dependent"])
+        if set(coverage)!={row["seed"] for row in fresh} or any(count!=6 for count in coverage.values()):
+            raise ValueError("Every fresh scene needs two arms at all three occluded junction states")
     oracle_geometry = {}
     for split in ("train","validation","test"):
         branch = [r for r in cases if r["split"]==split and r["dependent"]]
