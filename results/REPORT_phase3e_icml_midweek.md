@@ -35,3 +35,7 @@
 [训练与验证明细](phase3e-icml-junction-r64bqzjc/development-augmented-gates/metrics.json)
 
 首次汇总命令的引号错误发生在六次训练完成后。已核对并合并三个种子的原始指标，复用原训练产物。 [首次汇总日志](phase3e-icml-junction-r64bqzjc/merge-recovery/development-augmented.log)
+
+## 独立冻结测试
+
+运行退出码为 1，等待复核。 [运行日志](phase3e-icml-junction-r64bqzjc/study.log)
