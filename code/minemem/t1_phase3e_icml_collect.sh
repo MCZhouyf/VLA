@@ -11,8 +11,20 @@ python="$WORK/envs/mcvla/bin/python"
 trap 'rc=$?; printf "%s\n" "$rc" > "$run/collection.status"' EXIT
 printf 'collecting-frozen-junction-twins\n' > "$run/progress"
 attempts=()
+repair=()
+first=0
+if [[ ${2:-} == --resume-ground ]]; then
+    shopt -s nullglob
+    for path in "$run"/holdouts-attempt-*; do
+        [[ -d $path ]] || continue
+        attempts+=("$path")
+        idx=${path##*-}
+        if ((idx>=first)); then first=$((idx+1)); fi
+    done
+    repair=(--ground-repair)
+fi
 workers=16
-for attempt in 0 1 2; do
+for (( attempt=first; attempt<first+3; attempt++ )); do
     needed="$("$python" -B - "$run/plan.json" "$workers" "${attempts[@]}" <<'PY'
 import json
 import sys
@@ -28,7 +40,7 @@ PY
     output="$run/holdouts-attempt-$attempt"
     T1_CPU_SHARDS="$needed" T1_CPU_DISPLAY_BASE="$((8700+attempt*25))" T1_CPU_LAUNCH_INTERVAL=.8 \
         bash "$project/code/minemem/t1_cpu.sh" phase3e-pairs "$output" "$workers" \
-        --plan "$run/plan.json" --distances 30 --previous "${attempts[@]}" \
+        --plan "$run/plan.json" --distances 30 "${repair[@]}" --previous "${attempts[@]}" \
         > "$run/holdouts-attempt-$attempt.log" 2>&1 || true
     attempts+=("$output")
 done

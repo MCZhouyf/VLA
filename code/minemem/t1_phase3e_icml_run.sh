@@ -41,16 +41,19 @@ assert len(oracle)==len(action)==3 and min(oracle)>=.98 and min(action)>=.85, (o
 PY
 
 printf 'fitting-memory-dependence-on-cpu\n' > "$run/study.progress"
-fits=()
-for seed in 20261201 20261202 20261203; do
-    "$python" -B -u "$code/t1_phase3e_icml_heads.py" --data "$run/development-augmented-data/examples.pt" \
-        --output "$run/prefit-$seed" --ratios 1 .01 .05 .20 .50 --seeds "$seed" \
-        > "$run/prefit-$seed.log" 2>&1 & fits+=("$!")
-done
-status=0
-for pid in "${fits[@]}"; do wait "$pid" || status=1; done
-[[ $status == 0 ]]
-( cd "$run" && sha256sum prefit-*/*.pt > prefit-checkpoints.sha256 )
+if [[ ! -s $run/prefit-checkpoints.sha256 ]]; then
+    fits=()
+    for seed in 20261201 20261202 20261203; do
+        "$python" -B -u "$code/t1_phase3e_icml_heads.py" --data "$run/development-augmented-data/examples.pt" \
+            --output "$run/prefit-$seed" --ratios 1 .01 .05 .20 .50 --seeds "$seed" \
+            > "$run/prefit-$seed.log" 2>&1 & fits+=("$!")
+    done
+    status=0
+    for pid in "${fits[@]}"; do wait "$pid" || status=1; done
+    [[ $status == 0 ]]
+    ( cd "$run" && sha256sum prefit-*/*.pt > prefit-checkpoints.sha256 )
+fi
+( cd "$run" && sha256sum --check --quiet prefit-checkpoints.sha256 )
 
 printf 'waiting-for-frozen-collection\n' > "$run/study.progress"
 wait_for_success "$run/collection.status"

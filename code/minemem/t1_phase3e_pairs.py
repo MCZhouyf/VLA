@@ -305,10 +305,18 @@ def capture(arena, row, output):
           f"gold_pixels={view_counts}",flush=True)
 
 
-def collect(output, plan, worker, workers, limit, distances, previous):
+def collect(output, plan, worker, workers, limit, distances, previous, ground_repair=False):
     configure_rendering(output)
     cases = json.loads(plan.read_text())["cases"]
     limit = limit if limit is not None else 1+max(row["ordinal"] for row in cases)
+    arena_type = PairedArena
+    if ground_repair:
+        from t1_phase3e_repaired_scene import GroundRepairedArena
+
+        class GroundRepairedPair(GroundRepairedArena,PairedArena):
+            pass
+
+        arena_type = GroundRepairedPair
     completed = {int(path.stem) for root in previous
                  for path in (root/f"worker-{worker:03d}").glob("*.zip")}
     for split in SPLITS:
@@ -318,7 +326,7 @@ def collect(output, plan, worker, workers, limit, distances, previous):
                     and not (output/f"{row['seed']}.zip").exists()]
             if not rows:
                 continue
-            arena = PairedArena(rows[0]["world"],effects=True)
+            arena = arena_type(rows[0]["world"],effects=True)
             try:
                 for row in rows:
                     capture(arena,row,output)
@@ -377,6 +385,7 @@ if __name__ == "__main__":
     parser.add_argument("--workers",type=int)
     parser.add_argument("--limit",type=int)
     parser.add_argument("--distances",type=int,nargs="+",choices=DISTANCES,default=DISTANCES)
+    parser.add_argument("--ground-repair",action="store_true")
     args = parser.parse_args()
     if args.formal is not None:
         if args.oracle_gate is None:
@@ -391,4 +400,4 @@ if __name__ == "__main__":
             parser.error("Supply a plan and valid worker shard")
         if args.limit is not None and args.limit < 1:
             parser.error("The case limit must be positive")
-        collect(args.output,args.plan,args.worker,args.workers,args.limit,args.distances,args.previous)
+        collect(args.output,args.plan,args.worker,args.workers,args.limit,args.distances,args.previous,args.ground_repair)

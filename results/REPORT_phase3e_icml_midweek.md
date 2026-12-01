@@ -12,7 +12,7 @@
 
 ## 冻结孪生采集
 
-采集退出码 1，等待复核。
+已落盘 56/60 对。两处地表空气校验失败阻塞了剩余四个种子。使用既有 v3 地表局部清理流程补跑原种子，恢复队列复用已冻结的 60 个检查点。 [初次采集日志](phase3e-icml-junction-r64bqzjc/ground-recovery/collection.log)
 
 ## 100% 开发上限
 
@@ -39,3 +39,7 @@
 ## 独立冻结测试
 
 运行退出码为 1，等待复核。 [运行日志](phase3e-icml-junction-r64bqzjc/study.log)
+
+## 五档 CPU 拟合
+
+五档比例、四组和三个随机种子的 60 个模型已经拟合并冻结。10 对保留的旧开发场景中，1% 条件下 E1 翻转为 1/10、1/10、4/10，E4 三次均为 10/10。5% 条件下两组均为 10/10。这些数字用于检查指标和模型。独立测试使用 60 对新场景的三个岔口状态，等视觉特征编码后用冻结检查点评分。 [检查点哈希](phase3e-icml-junction-r64bqzjc/prefit-checkpoints.sha256) · [种子 20261201](phase3e-icml-junction-r64bqzjc/prefit-20261201/metrics.json) · [种子 20261202](phase3e-icml-junction-r64bqzjc/prefit-20261202/metrics.json) · [种子 20261203](phase3e-icml-junction-r64bqzjc/prefit-20261203/metrics.json)
