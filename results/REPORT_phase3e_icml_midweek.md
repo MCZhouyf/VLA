@@ -43,3 +43,7 @@
 ## 五档 CPU 拟合
 
 五档比例、四组和三个随机种子的 60 个模型已经拟合并冻结。10 对保留的旧开发场景中，1% 条件下 E1 翻转为 1/10、1/10、4/10，E4 三次均为 10/10。5% 条件下两组均为 10/10。这些数字用于检查指标和模型。独立测试使用 60 对新场景的三个岔口状态，等视觉特征编码后用冻结检查点评分。 [检查点哈希](phase3e-icml-junction-r64bqzjc/prefit-checkpoints.sha256) · [种子 20261201](phase3e-icml-junction-r64bqzjc/prefit-20261201/metrics.json) · [种子 20261202](phase3e-icml-junction-r64bqzjc/prefit-20261202/metrics.json) · [种子 20261203](phase3e-icml-junction-r64bqzjc/prefit-20261203/metrics.json)
+
+## 正式测试的一次性启动核查
+
+直接加载已冻结的实际检查点，在旧开发数据复算了两项上限。15 个 E4 条件的真值目标检查均为 30/30，输入取目标格对应前看航点的相对方向和距离。替换围挡类别字段后动作输出保持一致。三个 E1 的 100% 条件分别使用 12,800 个岔口训练样本，三个种子均复算得到训练 228/228、验证 30/30。新孪生在复核时尚未编码或做策略评分。批准记录锁定 60 个检查点、源码和新场景清单。正式评分核对 360 条岔口记录后创建独占启动标记。 [上限复算与冻结哈希](phase3e-icml-junction-r64bqzjc/formal-evaluation-seal.json) · [三状态核对](phase3e-icml-junction-r64bqzjc/junction-state-audit.json)

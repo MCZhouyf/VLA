@@ -13,6 +13,10 @@ export CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=
 export PYTHONPATH="$project/code/minemem:$WORK/code/JarvisVLA"
 python="$WORK/envs/mcvla-phase3/bin/python"
 code="$project/code/minemem"
+if [[ -e $run/formal-evaluation-started.json ]]; then
+    printf 'The frozen twin cohort already has a formal scoring attempt\n' >&2
+    exit 1
+fi
 trap 'rc=$?; printf "%s\n" "$rc" > "$run/study.status"' EXIT
 
 wait_for_success() {
@@ -57,7 +61,8 @@ fi
 
 printf 'waiting-for-frozen-collection\n' > "$run/study.progress"
 wait_for_success "$run/collection.status"
-"$python" -B - "$run" <<'PY'
+if [[ ! -s $run/junction-state-audit.json ]]; then
+    "$python" -B - "$run" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -73,7 +78,10 @@ for row in json.loads((run/'holdout-index.json').read_text())['archives']:
 assert len(records)>=60 and all(len(set(row['states']))==3 for row in records)
 (run/'junction-state-audit.json').write_text(json.dumps(records,indent=2)+'\n')
 PY
+fi
 
+printf 'verifying-development-checkpoints\n' > "$run/study.progress"
+"$python" -B "$code/t1_phase3e_icml_once.py" seal "$run"
 printf 'waiting-for-compass-before-frozen-visual-encoding\n' > "$run/study.progress"
 wait_for_success "$compass/gpu.status"
 printf 'encoding-frozen-visual-features\n' > "$run/study.progress"
@@ -102,26 +110,5 @@ printf 'building-frozen-test-cases\n' > "$run/study.progress"
     --base-examples "$run/development-augmented-data/examples.pt" --output "$run/fresh-data" > "$run/fresh-build.log" 2>&1
 
 printf 'scoring-frozen-checkpoints-on-cpu\n' > "$run/study.progress"
-( cd "$run" && sha256sum --check --quiet prefit-checkpoints.sha256 )
-fits=()
-for seed in 20261201 20261202 20261203; do
-    "$python" -B -u "$code/t1_phase3e_icml_heads.py" --data "$run/fresh-data/examples.pt" \
-        --output "$run/ratio-$seed" --ratios 1 .01 .05 .20 .50 --seeds "$seed" --checkpoints "$run/prefit-$seed" \
-        > "$run/ratio-$seed.log" 2>&1 & fits+=("$!")
-done
-status=0
-for pid in "${fits[@]}"; do wait "$pid" || status=1; done
-[[ $status == 0 ]]
-"$python" -B - "$run" <<'PY'
-import json
-import sys
-from pathlib import Path
-
-run = Path(sys.argv[1])
-metrics = {}
-for seed in (20261201,20261202,20261203):
-    metrics.update(json.loads((run/f'ratio-{seed}/metrics.json').read_text()))
-assert len(metrics)==60
-(run/'ratio-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
-PY
+"$python" -B -u "$code/t1_phase3e_icml_once.py" score "$run"
 printf 'ratio-study-complete\n' > "$run/study.progress"

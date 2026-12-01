@@ -1,0 +1,347 @@
+{
+  "created_at": "2026-12-01T20:04:33+08:00",
+  "bindings": {
+    "run": {
+      "plan.json": "f6aeaf79865224b3d426143087e4c6bc534ab43e1be596f2311e690b778185f7",
+      "plan.sha256": "542d5a8c7052504eb5fc64b78ab3c49b1c6407dc675a4746076274649493c08f",
+      "holdout-index.json": "c72d9ec613a640cfd1dfbc9b1185f5f52f3c2006768e22ad57a3314cec4e438c",
+      "junction-state-audit.json": "0d53d1a76e284ee8d3bf040a15cccb3df07a6b6eac7e08643455f173b5d812dc",
+      "development-augmented-data/examples.pt": "8a1576b35c8859cd50da9692885ff41025d70a888f2a93e537122c24ea5406b8",
+      "development-augmented-data/data-audit.json": "11272f5e9725de71f26188158282f81db286b411ba1bcc72b0d37ec3bc21579a",
+      "prefit-checkpoints.sha256": "13adfa7f98fd15f150e3106c143a1036052a84ddabb992a54fca68c08b09da9a",
+      "prefit-20261201/metrics.json": "de924fcc501dbc9b409875f920f3c7fd5c6564ea56e78630badb25a58d2fe2b6",
+      "prefit-20261202/metrics.json": "e3afb62b7a6ccd72fa565943e3fc1d93840941985042d1e98f2ab601399378de",
+      "prefit-20261203/metrics.json": "0fc53eb71215ce0ae095b41aba4f5ebaedaa6b02532b2dac3155c44a6417fc1c"
+    },
+    "source": {
+      "t1_phase3e_icml_once.py": "5bc293287228c31b1e389a4db52f05a2980c236772fd20363ee6c13c9f66c68d",
+      "t1_phase3e_icml_heads.py": "015c89ad48569e9400f6119584856510f4dc9c339bd2ff8d4901ada7bab55f0f",
+      "t1_phase3e_icml_data.py": "d6e3f15cecfd31f601bdcab1ff797e8c5c1982b9e6d74d4bb19e0a06fda5979d",
+      "t1_phase3e_grid_plan.py": "454d6e961837129ca876e85803b52ca4153c545596d9483c0f1eb80a7f6e7de3",
+      "t1_phase3e_pair_features.py": "bc88bb6153725fe42c2345a2eb84fe47f104d919777470e9c3d9f677934da342"
+    }
+  },
+  "development_gates": {
+    "20261201/1/E1": {
+      "train": {
+        "count": 228,
+        "n": 228,
+        "rate": 1.0,
+        "wilson95": [
+          0.9834306649024968,
+          1.0
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "sampled_junction_actions": 12800
+    },
+    "20261201/1/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.01/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.05/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.2/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.5/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/1/E1": {
+      "train": {
+        "count": 228,
+        "n": 228,
+        "rate": 1.0,
+        "wilson95": [
+          0.9834306649024968,
+          1.0
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "sampled_junction_actions": 12800
+    },
+    "20261202/1/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.01/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.05/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.2/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.5/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/1/E1": {
+      "train": {
+        "count": 228,
+        "n": 228,
+        "rate": 1.0,
+        "wilson95": [
+          0.9834306649024968,
+          1.0
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "sampled_junction_actions": 12800
+    },
+    "20261203/1/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.01/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.05/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.2/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.5/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    }
+  },
+  "test_pairs": 60,
+  "states_per_pair": 3,
+  "fits": 60
+}

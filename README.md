@@ -776,6 +776,8 @@ bash code/minemem/t1_phase3e_icml_run.sh "$junction_run" "$stage_b" "$swap" "$co
 python3 -B code/minemem/t1_phase3e_icml_plot.py --metrics "$junction_run/ratio-metrics.json" --output "$icml_figures"
 ```
 
+正式评分由上述队列统一启动。它先用 60 个检查点的哈希、旧开发上限和冻结场景清单建立 `formal-evaluation-seal.json`。开始读取新场景做策略评分前，程序核对全部 360 条岔口记录，并独占创建 `formal-evaluation-started.json`。该标记会阻止同一批场景重复启动正式评分。
+
 在实验服务器上可每分钟检查两张评测卡、逐场结果和位姿诊断。监督脚本将最新状态写到 `latest.json`，有变化时追加到 `changes.jsonl`。漂移与零漂移按同一种子对照。指南针任务在漂移成功退出且 240 场结果齐全后启动，异常退出或缺少结果时等待复核。
 
 ```bash
@@ -2317,3 +2319,21 @@ python3 survey_evidence_audit/make_figures.py
 ```
 
 制图使用 Matplotlib 和 Noto Sans CJK 字体。数据库和引文检索的复跑入口、统计口径及适用范围见 [检索方案](survey_evidence_audit/search_protocol.md)。
+
+## 开放世界任务规划综述第二轮证据包
+
+调研和修订材料位于 [survey_evidence_round2](survey_evidence_round2/README.md)。从项目根目录可用下面的命令复算候选、图表和交付校验。检索复查命令见该目录的 README。
+
+```bash
+cd survey_evidence_round2
+python3 records.py
+python3 code_core.py
+python3 audit_tables.py
+python3 corpus.py
+python3 audit_tables.py
+python3 make_bibliography.py
+python3 make_matrices.py
+../.runtime/physical_adaptation/python/bin/python make_figures.py
+python3 report_tables.py
+python3 verify_delivery.py
+```
