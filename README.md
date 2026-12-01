@@ -760,6 +760,17 @@ python3 -B code/minemem/t1_phase3e_icml_plot.py --metrics "$icml_ratio/metrics.j
 
 [ICML 2027 方案](research/paperA_icml2027.md) · [启动记录与离线结果](results/REPORT_phase3e_icml_start.md)
 
+在实验服务器上可每分钟检查两张评测卡、逐场结果和位姿诊断。监督脚本将最新状态写到 `latest.json`，有变化时追加到 `changes.jsonl`。漂移与零漂移按同一种子对照。指南针任务在漂移成功退出且 240 场结果齐全后启动，异常退出或缺少结果时等待复核。
+
+```bash
+python3 -B code/minemem/t1_phase3e_position_monitor.py "$drift_run" "$compass_run" \
+  watch "$compass_run/supervision" --interval 60
+python3 -B code/minemem/t1_phase3e_position_monitor.py "$drift_run" "$compass_run" \
+  gate bash "$compass_run/harness/t1_phase3e_position_run.sh" compass "$compass_run" "$drift_run" \
+  --controller "$controller" --offline "$offline_gate_dir" --oracle-gate "$oracle_gate" \
+  --odometry-calibration "$calibration" --compass-yaw
+```
+
 ## 研究交接总报告
 
 完整阶段事实、证据边界、原始结果索引和接手复核命令见
