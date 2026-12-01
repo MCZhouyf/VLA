@@ -1,0 +1,11 @@
+{'train/train/30/junction': 84, 'train/train/30/corridor': 248, 'train/train/60/junction': 76, 'train/train/60/corridor': 232, 'train/train/100/junction': 68, 'train/train/100/corridor': 216, 'train/dart/30/junction': 16, 'train/dart/30/corridor': 32, 'train/dart/60/junction': 12, 'train/dart/60/corridor': 24, 'train/dart/100/junction': 10, 'train/dart/100/corridor': 20, 'validation/validation/30/junction': 30, 'validation/validation/30/corridor': 120, 'test/test/30/junction': 20, 'test/test/30/corridor': 80}
+20261201/1/E1 {'count': 20, 'n': 20, 'rate': 1.0, 'wilson95': (0.8388748419471806, 1.0)} {'count': 10, 'n': 10, 'rate': 1.0, 'wilson95': (0.7224672001371107, 1.0)}
+20261203/1/E1 {'count': 20, 'n': 20, 'rate': 1.0, 'wilson95': (0.8388748419471806, 1.0)} {'count': 10, 'n': 10, 'rate': 1.0, 'wilson95': (0.7224672001371107, 1.0)}
+20261202/1/E1 {'count': 20, 'n': 20, 'rate': 1.0, 'wilson95': (0.8388748419471806, 1.0)} {'count': 10, 'n': 10, 'rate': 1.0, 'wilson95': (0.7224672001371107, 1.0)}
+20261201/1/E4 {'count': 20, 'n': 20, 'rate': 1.0, 'wilson95': (0.8388748419471806, 1.0)} {'count': 10, 'n': 10, 'rate': 1.0, 'wilson95': (0.7224672001371107, 1.0)}
+20261203/1/E4 {'count': 20, 'n': 20, 'rate': 1.0, 'wilson95': (0.8388748419471806, 1.0)} {'count': 10, 'n': 10, 'rate': 1.0, 'wilson95': (0.7224672001371107, 1.0)}
+20261202/1/E4 {'count': 20, 'n': 20, 'rate': 1.0, 'wilson95': (0.8388748419471806, 1.0)} {'count': 10, 'n': 10, 'rate': 1.0, 'wilson95': (0.7224672001371107, 1.0)}
+  File "<string>", line 1
+    import json,sys; from pathlib import Path; r=Path(sys.argv[1]); o=r/'development-augmented-gates'; o.mkdir(); (o/'metrics.json').write_text(json.dumps({k:v for seed in (20261201,20261202,20261203) for k,v in json.loads((r/f'development-augmented-{seed}/metrics.json').read_text()).items()},indent=2)+'
+                                                                                                                                                                                                                                                                                                                ^
+SyntaxError: unterminated string literal (detected at line 1)

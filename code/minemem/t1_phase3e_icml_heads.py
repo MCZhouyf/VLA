@@ -193,22 +193,27 @@ def fit(args):
                 for group in args.groups:
                     torch.manual_seed(seed)
                     model = Head(first["memory"].shape[1],len(first["current"]),len(first["prior"]))
-                    optim = torch.optim.AdamW(model.parameters(),lr=.001)
                     sample = examples_for(train,group,ratio,args.updates*args.batch,seed)
-                    for start in range(0,len(sample),args.batch):
-                        batch = collate(sample[start:start+args.batch])
-                        if group=="E3":
-                            batch["prior"] *= (torch.rand(len(batch["prior"]),1)>=.5)
-                        output = model(batch,group)
-                        loss = F.cross_entropy(output["action"],batch["action"])
-                        if group=="E4":
-                            loss = loss+F.cross_entropy(output["goal"],batch["goal_cell"])
-                        elif group!="E1":
-                            loss = loss+F.cross_entropy(output["room"],batch["room"])+F.cross_entropy(
-                                output["target_direction"],batch["target_direction"])
-                        optim.zero_grad(set_to_none=True)
-                        loss.backward()
-                        optim.step()
+                    filename = f"{seed}-{ratio:g}-{group}.pt"
+                    if args.checkpoints:
+                        checkpoint = torch.load(args.checkpoints/filename,map_location="cpu",weights_only=True)
+                        model.load_state_dict(checkpoint)
+                    else:
+                        optim = torch.optim.AdamW(model.parameters(),lr=.001)
+                        for start in range(0,len(sample),args.batch):
+                            batch = collate(sample[start:start+args.batch])
+                            if group=="E3":
+                                batch["prior"] *= (torch.rand(len(batch["prior"]),1)>=.5)
+                            output = model(batch,group)
+                            loss = F.cross_entropy(output["action"],batch["action"])
+                            if group=="E4":
+                                loss = loss+F.cross_entropy(output["goal"],batch["goal_cell"])
+                            elif group!="E1":
+                                loss = loss+F.cross_entropy(output["room"],batch["room"])+F.cross_entropy(
+                                    output["target_direction"],batch["target_direction"])
+                            optim.zero_grad(set_to_none=True)
+                            loss.backward()
+                            optim.step()
                     label = f"{seed}/{ratio:g}/{group}"
                     results[label] = dict(samples=Counter(f"{r['role']}/{'junction' if r['dependent'] else 'corridor'}"
                                                            for r in sample),metrics={})
@@ -219,7 +224,8 @@ def fit(args):
                         metrics,items = evaluate(model,part,group,split)
                         results[label]["metrics"][split] = metrics
                         predictions.writelines(json.dumps(dict(condition=label,**row))+"\n" for row in items)
-                    torch.save(model.state_dict(),args.output/f"{seed}-{ratio:g}-{group}.pt")
+                    if not args.checkpoints:
+                        torch.save(model.state_dict(),args.output/filename)
                     (args.output/"metrics.json").write_text(json.dumps(results,indent=2)+"\n")
                     j = results[label]["metrics"]["test"]["junction"]
                     print(label,j["action_accuracy"],j["action_twin_flip"],flush=True)
@@ -232,6 +238,7 @@ if __name__=="__main__":
     parser.add_argument("--ratios",type=float,nargs="+",default=(.05,))
     parser.add_argument("--seeds",type=int,nargs="+",default=(20261201,))
     parser.add_argument("--groups",choices=GROUPS,nargs="+",default=GROUPS)
+    parser.add_argument("--checkpoints",type=Path)
     parser.add_argument("--updates",type=int,default=400)
     parser.add_argument("--batch",type=int,default=32)
     parser.add_argument("--threads",type=int,default=4)

@@ -26,6 +26,33 @@ wait_for_success() {
 
 printf 'waiting-for-collection-and-development-gates\n' > "$run/study.progress"
 wait_for_success "$run/development-augmented.status"
+"$python" -B - "$run" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+run = Path(sys.argv[1])
+metrics = json.loads((run/'development-augmented-gates/metrics.json').read_text())
+oracle = [item['metrics']['validation']['junction']['oracle_action_accuracy']['rate']
+          for name,item in metrics.items() if name.endswith('/E4')]
+action = [item['metrics']['train']['junction']['action_accuracy']['rate']
+          for name,item in metrics.items() if name.endswith('/E1')]
+assert len(oracle)==len(action)==3 and min(oracle)>=.98 and min(action)>=.85, (oracle,action)
+PY
+
+printf 'fitting-memory-dependence-on-cpu\n' > "$run/study.progress"
+fits=()
+for seed in 20261201 20261202 20261203; do
+    "$python" -B -u "$code/t1_phase3e_icml_heads.py" --data "$run/development-augmented-data/examples.pt" \
+        --output "$run/prefit-$seed" --ratios 1 .01 .05 .20 .50 --seeds "$seed" \
+        > "$run/prefit-$seed.log" 2>&1 & fits+=("$!")
+done
+status=0
+for pid in "${fits[@]}"; do wait "$pid" || status=1; done
+[[ $status == 0 ]]
+( cd "$run" && sha256sum prefit-*/*.pt > prefit-checkpoints.sha256 )
+
+printf 'waiting-for-frozen-collection\n' > "$run/study.progress"
 wait_for_success "$run/collection.status"
 "$python" -B - "$run" <<'PY'
 import json
@@ -36,12 +63,6 @@ from t1_phase3e_icml_data import evaluation_junctions
 from t1_phase3e_no_anchor import metadata
 
 run = Path(sys.argv[1])
-metrics = json.loads((run/'development-augmented-gates/metrics.json').read_text())
-oracle = [item['metrics']['validation']['junction']['oracle_action_accuracy']['rate']
-          for name,item in metrics.items() if name.endswith('/E4')]
-action = [item['metrics']['train']['junction']['action_accuracy']['rate']
-          for name,item in metrics.items() if name.endswith('/E1')]
-assert len(oracle)==len(action)==3 and min(oracle)>=.98 and min(action)>=.85, (oracle,action)
 records = []
 for row in json.loads((run/'holdout-index.json').read_text())['archives']:
     states,frames,*_ = evaluation_junctions(metadata(row['path']),True)
@@ -77,11 +98,12 @@ printf 'building-frozen-test-cases\n' > "$run/study.progress"
     --room-weights "$room" --fresh-holdout "$run/holdout-index.json" --fresh-cache "$run/test-features" \
     --base-examples "$run/development-augmented-data/examples.pt" --output "$run/fresh-data" > "$run/fresh-build.log" 2>&1
 
-printf 'fitting-memory-dependence-on-cpu\n' > "$run/study.progress"
+printf 'scoring-frozen-checkpoints-on-cpu\n' > "$run/study.progress"
+( cd "$run" && sha256sum --check --quiet prefit-checkpoints.sha256 )
 fits=()
 for seed in 20261201 20261202 20261203; do
     "$python" -B -u "$code/t1_phase3e_icml_heads.py" --data "$run/fresh-data/examples.pt" \
-        --output "$run/ratio-$seed" --ratios 1 .01 .05 .20 .50 --seeds "$seed" \
+        --output "$run/ratio-$seed" --ratios 1 .01 .05 .20 .50 --seeds "$seed" --checkpoints "$run/prefit-$seed" \
         > "$run/ratio-$seed.log" 2>&1 & fits+=("$!")
 done
 status=0
