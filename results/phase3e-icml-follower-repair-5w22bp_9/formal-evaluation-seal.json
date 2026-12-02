@@ -1,0 +1,350 @@
+{
+  "created_at": "2026-12-02T13:01:37+08:00",
+  "bindings": {
+    "run": {
+      "plan.json": "35489bcf782b3b29035e97f1493f8c0eb76646eee3baa86753a11cbd1a6c88cb",
+      "plan.sha256": "c755632fb39a1d075a03650a3bda967adce11e8ab1ea95d1bf5a8d1cd093875c",
+      "holdout-index.json": "771abc6ce83a8d58ed6d15bec1780e2e8eb451517ab27939a3705700cc49e1b3",
+      "junction-state-audit.json": "eecf82cb6f6b30219c670d2391173ec7055aa5510af398ea1a9e36ded2ae6b88",
+      "development-augmented-data/examples.pt": "8a1576b35c8859cd50da9692885ff41025d70a888f2a93e537122c24ea5406b8",
+      "development-augmented-data/data-audit.json": "11272f5e9725de71f26188158282f81db286b411ba1bcc72b0d37ec3bc21579a",
+      "prefit-checkpoints.sha256": "89514eeae58a6d1253ab67d89cdbf004da38d9c7d5e08996d494be1962f10759",
+      "prefit-20261201/metrics.json": "1be05b212fb1d1d80c8668291ad2da3f1b269737385a389b2b6c41bdc136d491",
+      "prefit-20261202/metrics.json": "4e91b3d7a002006d6bf459ee0bf33d0f5ce59745188ec7633325e2c5690c4e59",
+      "prefit-20261203/metrics.json": "4dbb85a579c46e5164b8a89d9b27d335e7b294dc8e69fbc59078d8b9a8ff2452",
+      "common-follower-audit.json": "b6fd051f9964cc183ccc69a1bc52d8b80100619aef59a43f5d4e264f2f06f218",
+      "common-follower.pt": "05995acf6fe00f906942a7262e82a54f0c074cdd0dfefc04b8716cbdfd1e3d60"
+    },
+    "source": {
+      "t1_phase3e_icml_once.py": "45bc2b12abccf19b46d1790f0bc267d062dea76399a950d2a66a29d6218e34de",
+      "t1_phase3e_icml_heads.py": "015c89ad48569e9400f6119584856510f4dc9c339bd2ff8d4901ada7bab55f0f",
+      "t1_phase3e_icml_data.py": "d6e3f15cecfd31f601bdcab1ff797e8c5c1982b9e6d74d4bb19e0a06fda5979d",
+      "t1_phase3e_grid_plan.py": "454d6e961837129ca876e85803b52ca4153c545596d9483c0f1eb80a7f6e7de3",
+      "t1_phase3e_pair_features.py": "bc88bb6153725fe42c2345a2eb84fe47f104d919777470e9c3d9f677934da342",
+      "t1_phase3e_icml_calibrate.py": "6e142228a95800e01a07bdae0716094233f3fc5d9cb62ed8f691505e624c3b4e"
+    }
+  },
+  "development_gates": {
+    "20261201/1/E1": {
+      "train": {
+        "count": 228,
+        "n": 228,
+        "rate": 1.0,
+        "wilson95": [
+          0.9834306649024968,
+          1.0
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "sampled_junction_actions": 12800
+    },
+    "20261201/1/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.01/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.05/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.2/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261201/0.5/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/1/E1": {
+      "train": {
+        "count": 228,
+        "n": 228,
+        "rate": 1.0,
+        "wilson95": [
+          0.9834306649024968,
+          1.0
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "sampled_junction_actions": 12800
+    },
+    "20261202/1/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.01/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.05/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.2/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261202/0.5/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/1/E1": {
+      "train": {
+        "count": 228,
+        "n": 228,
+        "rate": 1.0,
+        "wilson95": [
+          0.9834306649024968,
+          1.0
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "sampled_junction_actions": 12800
+    },
+    "20261203/1/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.01/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.05/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.2/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    },
+    "20261203/0.5/E4": {
+      "oracle": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "inputs": [
+        "relative_angle",
+        "sin_relative_angle",
+        "log_distance"
+      ],
+      "room_label_swap_preserved_action": true
+    }
+  },
+  "test_pairs": 60,
+  "states_per_pair": 3,
+  "fits": 60
+}

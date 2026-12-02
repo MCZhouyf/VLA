@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "train/train/30/junction": 84,
+    "train/train/30/corridor": 248,
+    "train/train/60/junction": 76,
+    "train/train/60/corridor": 232,
+    "train/train/100/junction": 68,
+    "train/train/100/corridor": 216,
+    "train/dart/30/junction": 16,
+    "train/dart/30/corridor": 32,
+    "train/dart/60/junction": 12,
+    "train/dart/60/corridor": 24,
+    "train/dart/100/junction": 10,
+    "train/dart/100/corridor": 20,
+    "validation/validation/30/junction": 30,
+    "validation/validation/30/corridor": 120,
+    "test/test/30/junction": 360,
+    "test/test/30/corridor": 480
+  },
+  "sha256": {
+    "train_plan": "2c87c8c65b63c1b24825755333ecd68a0eeb347a7cebd4a5d25153e75698c7a0",
+    "holdout": "b96a4f765c20e6d69cf3491f78246aadaabc47323f7bb4e30a27c300ccef029a",
+    "room_weights": "82912f2ecf5fc1478c6a6269b28dacd628d4577b1761367e856766ff0c03fd37",
+    "fresh_holdout": "771abc6ce83a8d58ed6d15bec1780e2e8eb451517ab27939a3705700cc49e1b3"
+  },
+  "action_classes": [
+    "forward",
+    "left",
+    "right"
+  ],
+  "junction_radius": 1.0,
+  "dependent_state": "outbound revisit at hidden junction",
+  "goal_geometry": "relative_direction_and_distance_to_committed_graph_lookahead",
+  "oracle_geometry": {
+    "train": {
+      "n": 266,
+      "matches": 266
+    },
+    "validation": {
+      "n": 30,
+      "matches": 30
+    },
+    "test": {
+      "n": 360,
+      "matches": 360
+    }
+  },
+  "fresh_test": true,
+  "development_pair_augmentation": true,
+  "test_scene_pairs": 60,
+  "identical_current_features_for_twins": true
+}
