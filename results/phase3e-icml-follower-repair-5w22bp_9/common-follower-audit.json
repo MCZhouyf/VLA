@@ -1,0 +1,53 @@
+{
+  "before": {
+    "old_validation": {
+      "correct": 143,
+      "n": 150,
+      "rate": 0.9533333333333334
+    },
+    "full_sweep": {
+      "correct": 8053,
+      "n": 8640,
+      "rate": 0.9320601851851852
+    },
+    "turns_15_to_25": {
+      "correct": 245,
+      "n": 480,
+      "rate": 0.5104166666666666
+    },
+    "near_8_degree_boundary": {
+      "correct": 96,
+      "n": 192,
+      "rate": 0.5
+    }
+  },
+  "after": {
+    "old_validation": {
+      "correct": 150,
+      "n": 150,
+      "rate": 1.0
+    },
+    "full_sweep": {
+      "correct": 8637,
+      "n": 8640,
+      "rate": 0.9996527777777777
+    },
+    "turns_15_to_25": {
+      "correct": 480,
+      "n": 480,
+      "rate": 1.0
+    },
+    "near_8_degree_boundary": {
+      "correct": 189,
+      "n": 192,
+      "rate": 0.984375
+    }
+  },
+  "training_examples": 924,
+  "calibration_seed": 20261201,
+  "shared_e4_checkpoints": 15,
+  "unchanged_e1_e2_e3_checkpoints": 45,
+  "formal_holdout_used": false,
+  "follower_sha256": "05995acf6fe00f906942a7262e82a54f0c074cdd0dfefc04b8716cbdfd1e3d60",
+  "original_follower_checkpoint_sha256": "06ae686fa5dff693f311f2bd1577043d9866a09e1db5d8ef829e157a4b0fe086"
+}

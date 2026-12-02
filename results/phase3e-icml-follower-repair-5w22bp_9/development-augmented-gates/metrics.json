@@ -1,0 +1,3785 @@
+{
+  "20261201/1/E1": {
+    "samples": {
+      "train/junction": 12800
+    },
+    "metrics": {
+      "train": {
+        "junction": {
+          "action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 23,
+            "n": 228,
+            "rate": 0.10087719298245613,
+            "wilson95": [
+              0.06816369139839884,
+              0.1468170936355732
+            ]
+          },
+          "action_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "probes": {},
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "candidate_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {},
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "validation": {
+        "junction": {
+          "action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 1,
+            "n": 30,
+            "rate": 0.03333333333333333,
+            "wilson95": [
+              0.005908590381612455,
+              0.16670390991409173
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 14,
+                "n": 30,
+                "rate": 0.4666666666666667,
+                "wilson95": [
+                  0.30232388907699753,
+                  0.638577003801267
+                ]
+              },
+              "mean_total_variation": 0.4729173433886899
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 15,
+                "n": 30,
+                "rate": 0.5,
+                "wilson95": [
+                  0.33154125640533766,
+                  0.6684587435946623
+                ]
+              },
+              "mean_total_variation": 0.4721123120592286
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 11,
+                "n": 30,
+                "rate": 0.36666666666666664,
+                "wilson95": [
+                  0.21873920806100708,
+                  0.5448643634520511
+                ]
+              },
+              "mean_total_variation": 0.38257360396382867
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 8,
+                "n": 30,
+                "rate": 0.26666666666666666,
+                "wilson95": [
+                  0.14182663319596317,
+                  0.4444796169518888
+                ]
+              },
+              "mean_total_variation": 0.37609552778303623
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 49,
+            "n": 120,
+            "rate": 0.4083333333333333,
+            "wilson95": [
+              0.3245613454748446,
+              0.4977921683685844
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 15,
+            "n": 120,
+            "rate": 0.125,
+            "wilson95": [
+              0.07723497273395374,
+              0.1960294020800739
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 49,
+                "n": 120,
+                "rate": 0.4083333333333333,
+                "wilson95": [
+                  0.3245613454748446,
+                  0.4977921683685844
+                ]
+              },
+              "mean_total_variation": 0.43449849946725105
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 60,
+                "n": 120,
+                "rate": 0.5,
+                "wilson95": [
+                  0.41193870541108385,
+                  0.5880612945889161
+                ]
+              },
+              "mean_total_variation": 0.509870977034249
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 60,
+                "n": 120,
+                "rate": 0.5,
+                "wilson95": [
+                  0.41193870541108385,
+                  0.5880612945889161
+                ]
+              },
+              "mean_total_variation": 0.49018124126135565
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 61,
+                "n": 120,
+                "rate": 0.5083333333333333,
+                "wilson95": [
+                  0.4200253978366605,
+                  0.5961242827230276
+                ]
+              },
+              "mean_total_variation": 0.5381442995741963
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "test": {
+        "junction": {
+          "action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.027866481213768224,
+              0.3010336452284873
+            ]
+          },
+          "action_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.518487117064069
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5002363916952163
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 6,
+                "n": 20,
+                "rate": 0.3,
+                "wilson95": [
+                  0.1454772448676043,
+                  0.5189728183535235
+                ]
+              },
+              "mean_total_variation": 0.3151582617236272
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5017141938209534
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 38,
+            "n": 80,
+            "rate": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 13,
+            "n": 80,
+            "rate": 0.1625,
+            "wilson95": [
+              0.09749819402950367,
+              0.2584290434069771
+            ]
+          },
+          "action_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 35,
+                "n": 80,
+                "rate": 0.4375,
+                "wilson95": [
+                  0.33413860916143806,
+                  0.5465886570305026
+                ]
+              },
+              "mean_total_variation": 0.42162993786441805
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.5026604312181007
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.5000626940131042
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 41,
+                "n": 80,
+                "rate": 0.5125,
+                "wilson95": [
+                  0.40493334216542254,
+                  0.6189212045961893
+                ]
+              },
+              "mean_total_variation": 0.5153962039155886
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 10,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.2775327998628892
+            ]
+          }
+        }
+      }
+    }
+  },
+  "20261201/1/E4": {
+    "samples": {
+      "train/junction": 12800
+    },
+    "metrics": {
+      "train": {
+        "junction": {
+          "action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 89,
+            "n": 228,
+            "rate": 0.39035087719298245,
+            "wilson95": [
+              0.3293471313094024,
+              0.45498824919443603
+            ]
+          },
+          "action_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "probes": {},
+          "oracle_action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "candidate_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {},
+          "oracle_action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "validation": {
+        "junction": {
+          "action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 15,
+            "n": 30,
+            "rate": 0.5,
+            "wilson95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 16,
+                "n": 30,
+                "rate": 0.5333333333333333,
+                "wilson95": [
+                  0.36142299619873297,
+                  0.6976761109230025
+                ]
+              },
+              "mean_total_variation": 0.5333333333333333
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 15,
+                "n": 30,
+                "rate": 0.5,
+                "wilson95": [
+                  0.33154125640533766,
+                  0.6684587435946623
+                ]
+              },
+              "mean_total_variation": 0.5
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 18,
+                "n": 30,
+                "rate": 0.6,
+                "wilson95": [
+                  0.42320360253322475,
+                  0.7540937188319815
+                ]
+              },
+              "mean_total_variation": 0.6000000000300532
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 30,
+                "n": 30,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8864866068260312,
+                  1.0
+                ]
+              },
+              "mean_total_variation": 0.9999975562095642
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 53,
+            "n": 120,
+            "rate": 0.44166666666666665,
+            "wilson95": [
+              0.3559974669953786,
+              0.5309547690868035
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 120,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.031019166418703486
+                ]
+              },
+              "mean_total_variation": 5.6762300142123594e-21
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 6,
+                "n": 120,
+                "rate": 0.05,
+                "wilson95": [
+                  0.023114364414465793,
+                  0.10480288536236734
+                ]
+              },
+              "mean_total_variation": 0.04270793391645762
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 67,
+                "n": 120,
+                "rate": 0.5583333333333333,
+                "wilson95": [
+                  0.4690452309131966,
+                  0.6440025330046214
+                ]
+              },
+              "mean_total_variation": 0.555263255339023
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 108,
+                "n": 120,
+                "rate": 0.9,
+                "wilson95": [
+                  0.833318258891048,
+                  0.9418664079739892
+                ]
+              },
+              "mean_total_variation": 0.9051914969857118
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "test": {
+        "junction": {
+          "action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 10,
+            "n": 20,
+            "rate": 0.5,
+            "wilson95": [
+              0.2992980081982123,
+              0.7007019918017877
+            ]
+          },
+          "action_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 9,
+                "n": 20,
+                "rate": 0.45,
+                "wilson95": [
+                  0.2581978582556243,
+                  0.6579146575496577
+                ]
+              },
+              "mean_total_variation": 0.45
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 14,
+                "n": 20,
+                "rate": 0.7,
+                "wilson95": [
+                  0.4810271816464765,
+                  0.8545227551323956
+                ]
+              },
+              "mean_total_variation": 0.7000000000225998
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 20,
+                "n": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471806,
+                  1.0
+                ]
+              },
+              "mean_total_variation": 0.9999975562095642
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 38,
+            "n": 80,
+            "rate": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 80,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0458181295355271
+                ]
+              },
+              "mean_total_variation": 5.343440329509129e-26
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 2,
+                "n": 80,
+                "rate": 0.025,
+                "wilson95": [
+                  0.006882893202970648,
+                  0.0866443298557801
+                ]
+              },
+              "mean_total_variation": 0.025268417970593038
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 56,
+                "n": 80,
+                "rate": 0.7,
+                "wilson95": [
+                  0.5923184607866026,
+                  0.7893542873991866
+                ]
+              },
+              "mean_total_variation": 0.7071233116408822
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 76,
+                "n": 80,
+                "rate": 0.95,
+                "wilson95": [
+                  0.8783772379535698,
+                  0.9803864454644556
+                ]
+              },
+              "mean_total_variation": 0.9499839990301098
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "20261202/1/E1": {
+    "samples": {
+      "train/junction": 12800
+    },
+    "metrics": {
+      "train": {
+        "junction": {
+          "action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 173,
+            "n": 228,
+            "rate": 0.7587719298245614,
+            "wilson95": [
+              0.699246699995786,
+              0.8097218020151553
+            ]
+          },
+          "direction_accuracy": {
+            "count": 12,
+            "n": 228,
+            "rate": 0.05263157894736842,
+            "wilson95": [
+              0.030360537105262837,
+              0.08972781535039813
+            ]
+          },
+          "action_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 23,
+            "n": 60,
+            "rate": 0.38333333333333336,
+            "wilson95": [
+              0.27088272374082023,
+              0.5098240417590008
+            ]
+          },
+          "probes": {},
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "candidate_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {},
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "validation": {
+        "junction": {
+          "action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 18,
+            "n": 30,
+            "rate": 0.6,
+            "wilson95": [
+              0.42320360253322475,
+              0.7540937188319815
+            ]
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 30,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.11351339317396876
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 16,
+                "n": 30,
+                "rate": 0.5333333333333333,
+                "wilson95": [
+                  0.36142299619873297,
+                  0.6976761109230025
+                ]
+              },
+              "mean_total_variation": 0.5238156743320966
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 14,
+                "n": 30,
+                "rate": 0.4666666666666667,
+                "wilson95": [
+                  0.30232388907699753,
+                  0.638577003801267
+                ]
+              },
+              "mean_total_variation": 0.4561129584287604
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 12,
+                "n": 30,
+                "rate": 0.4,
+                "wilson95": [
+                  0.24590628116801852,
+                  0.5767963974667752
+                ]
+              },
+              "mean_total_variation": 0.4083167181587972
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 14,
+                "n": 30,
+                "rate": 0.4666666666666667,
+                "wilson95": [
+                  0.30232388907699753,
+                  0.638577003801267
+                ]
+              },
+              "mean_total_variation": 0.43273276699086033
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 49,
+            "n": 120,
+            "rate": 0.4083333333333333,
+            "wilson95": [
+              0.3245613454748446,
+              0.4977921683685844
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 60,
+            "n": 120,
+            "rate": 0.5,
+            "wilson95": [
+              0.41193870541108385,
+              0.5880612945889161
+            ]
+          },
+          "direction_accuracy": {
+            "count": 21,
+            "n": 120,
+            "rate": 0.175,
+            "wilson95": [
+              0.11740535944566463,
+              0.25275709872649266
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 43,
+                "n": 120,
+                "rate": 0.35833333333333334,
+                "wilson95": [
+                  0.2781607905032006,
+                  0.4472946399820988
+                ]
+              },
+              "mean_total_variation": 0.374604955892634
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 60,
+                "n": 120,
+                "rate": 0.5,
+                "wilson95": [
+                  0.41193870541108385,
+                  0.5880612945889161
+                ]
+              },
+              "mean_total_variation": 0.505475721869152
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 60,
+                "n": 120,
+                "rate": 0.5,
+                "wilson95": [
+                  0.41193870541108385,
+                  0.5880612945889161
+                ]
+              },
+              "mean_total_variation": 0.49915404212400366
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 62,
+                "n": 120,
+                "rate": 0.5166666666666667,
+                "wilson95": [
+                  0.4281358041299209,
+                  0.6041635569894558
+                ]
+              },
+              "mean_total_variation": 0.5161214619564514
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "test": {
+        "junction": {
+          "action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 13,
+            "n": 20,
+            "rate": 0.65,
+            "wilson95": [
+              0.43285427668523624,
+              0.818808175898918
+            ]
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.16112515805281938
+            ]
+          },
+          "action_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 3,
+            "n": 10,
+            "rate": 0.3,
+            "wilson95": [
+              0.10779126740630099,
+              0.6032218525388546
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5160705109548871
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5006734736263752
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 8,
+                "n": 20,
+                "rate": 0.4,
+                "wilson95": [
+                  0.21880653237281705,
+                  0.6134184992377469
+                ]
+              },
+              "mean_total_variation": 0.38709744446969124
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5004261689260602
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 38,
+            "n": 80,
+            "rate": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 40,
+            "n": 80,
+            "rate": 0.5,
+            "wilson95": [
+              0.3929741508611972,
+              0.6070258491388028
+            ]
+          },
+          "direction_accuracy": {
+            "count": 19,
+            "n": 80,
+            "rate": 0.2375,
+            "wilson95": [
+              0.15764672866774618,
+              0.34140778933840543
+            ]
+          },
+          "action_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 8,
+            "n": 40,
+            "rate": 0.2,
+            "wilson95": [
+              0.10499989725437704,
+              0.347573063463995
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 36,
+                "n": 80,
+                "rate": 0.45,
+                "wilson95": [
+                  0.34577689184711224,
+                  0.5588049211064404
+                ]
+              },
+              "mean_total_variation": 0.4345385862128751
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.5089680035802303
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.49936068035603964
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.5033337315311656
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 10,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.2775327998628892
+            ]
+          }
+        }
+      }
+    }
+  },
+  "20261202/1/E4": {
+    "samples": {
+      "train/junction": 12800
+    },
+    "metrics": {
+      "train": {
+        "junction": {
+          "action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 89,
+            "n": 228,
+            "rate": 0.39035087719298245,
+            "wilson95": [
+              0.3293471313094024,
+              0.45498824919443603
+            ]
+          },
+          "action_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "probes": {},
+          "oracle_action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "candidate_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {},
+          "oracle_action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "validation": {
+        "junction": {
+          "action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 15,
+            "n": 30,
+            "rate": 0.5,
+            "wilson95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 16,
+                "n": 30,
+                "rate": 0.5333333333333333,
+                "wilson95": [
+                  0.36142299619873297,
+                  0.6976761109230025
+                ]
+              },
+              "mean_total_variation": 0.5333333333333333
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 15,
+                "n": 30,
+                "rate": 0.5,
+                "wilson95": [
+                  0.33154125640533766,
+                  0.6684587435946623
+                ]
+              },
+              "mean_total_variation": 0.5
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 18,
+                "n": 30,
+                "rate": 0.6,
+                "wilson95": [
+                  0.42320360253322475,
+                  0.7540937188319815
+                ]
+              },
+              "mean_total_variation": 0.6000000000300532
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 30,
+                "n": 30,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8864866068260312,
+                  1.0
+                ]
+              },
+              "mean_total_variation": 0.9999975562095642
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 53,
+            "n": 120,
+            "rate": 0.44166666666666665,
+            "wilson95": [
+              0.3559974669953786,
+              0.5309547690868035
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 120,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.031019166418703486
+                ]
+              },
+              "mean_total_variation": 5.6762300142123594e-21
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 120,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.031019166418703486
+                ]
+              },
+              "mean_total_variation": 0.0
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 67,
+                "n": 120,
+                "rate": 0.5583333333333333,
+                "wilson95": [
+                  0.4690452309131966,
+                  0.6440025330046214
+                ]
+              },
+              "mean_total_variation": 0.555263255339023
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 108,
+                "n": 120,
+                "rate": 0.9,
+                "wilson95": [
+                  0.833318258891048,
+                  0.9418664079739892
+                ]
+              },
+              "mean_total_variation": 0.9051914969857118
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "test": {
+        "junction": {
+          "action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 10,
+            "n": 20,
+            "rate": 0.5,
+            "wilson95": [
+              0.2992980081982123,
+              0.7007019918017877
+            ]
+          },
+          "action_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 9,
+                "n": 20,
+                "rate": 0.45,
+                "wilson95": [
+                  0.2581978582556243,
+                  0.6579146575496577
+                ]
+              },
+              "mean_total_variation": 0.45
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 14,
+                "n": 20,
+                "rate": 0.7,
+                "wilson95": [
+                  0.4810271816464765,
+                  0.8545227551323956
+                ]
+              },
+              "mean_total_variation": 0.7000000000225998
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 20,
+                "n": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471806,
+                  1.0
+                ]
+              },
+              "mean_total_variation": 0.9999975562095642
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 38,
+            "n": 80,
+            "rate": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 80,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0458181295355271
+                ]
+              },
+              "mean_total_variation": 5.343440329509129e-26
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 80,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0458181295355271
+                ]
+              },
+              "mean_total_variation": 0.0
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 56,
+                "n": 80,
+                "rate": 0.7,
+                "wilson95": [
+                  0.5923184607866026,
+                  0.7893542873991866
+                ]
+              },
+              "mean_total_variation": 0.7071233116408822
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 76,
+                "n": 80,
+                "rate": 0.95,
+                "wilson95": [
+                  0.8783772379535698,
+                  0.9803864454644556
+                ]
+              },
+              "mean_total_variation": 0.9499839990301098
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "20261203/1/E1": {
+    "samples": {
+      "train/junction": 12800
+    },
+    "metrics": {
+      "train": {
+        "junction": {
+          "action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 226,
+            "n": 228,
+            "rate": 0.9912280701754386,
+            "wilson95": [
+              0.9685863803126885,
+              0.9975911150301152
+            ]
+          },
+          "direction_accuracy": {
+            "count": 26,
+            "n": 228,
+            "rate": 0.11403508771929824,
+            "wilson95": [
+              0.07901872202569979,
+              0.16184181734781164
+            ]
+          },
+          "action_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "probes": {},
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "candidate_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {},
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "validation": {
+        "junction": {
+          "action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 7,
+            "n": 30,
+            "rate": 0.23333333333333334,
+            "wilson95": [
+              0.11792388144489496,
+              0.40928326158122164
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 19,
+                "n": 30,
+                "rate": 0.6333333333333333,
+                "wilson95": [
+                  0.4551356365479487,
+                  0.7812607919389929
+                ]
+              },
+              "mean_total_variation": 0.5965328825700756
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 15,
+                "n": 30,
+                "rate": 0.5,
+                "wilson95": [
+                  0.33154125640533766,
+                  0.6684587435946623
+                ]
+              },
+              "mean_total_variation": 0.47632605468388645
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 13,
+                "n": 30,
+                "rate": 0.43333333333333335,
+                "wilson95": [
+                  0.2737748557646652,
+                  0.6080269299918639
+                ]
+              },
+              "mean_total_variation": 0.40748313429624733
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 12,
+                "n": 30,
+                "rate": 0.4,
+                "wilson95": [
+                  0.24590628116801852,
+                  0.5767963974667752
+                ]
+              },
+              "mean_total_variation": 0.3927440079549948
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 49,
+            "n": 120,
+            "rate": 0.4083333333333333,
+            "wilson95": [
+              0.3245613454748446,
+              0.4977921683685844
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 17,
+            "n": 120,
+            "rate": 0.14166666666666666,
+            "wilson95": [
+              0.09036879103483236,
+              0.21519494489857183
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 42,
+                "n": 120,
+                "rate": 0.35,
+                "wilson95": [
+                  0.2705189959028541,
+                  0.438786754022757
+                ]
+              },
+              "mean_total_variation": 0.376192700960443
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 60,
+                "n": 120,
+                "rate": 0.5,
+                "wilson95": [
+                  0.41193870541108385,
+                  0.5880612945889161
+                ]
+              },
+              "mean_total_variation": 0.4965975244374325
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 60,
+                "n": 120,
+                "rate": 0.5,
+                "wilson95": [
+                  0.41193870541108385,
+                  0.5880612945889161
+                ]
+              },
+              "mean_total_variation": 0.4994524267901094
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 58,
+                "n": 120,
+                "rate": 0.48333333333333334,
+                "wilson95": [
+                  0.3958364430105443,
+                  0.5718641958700792
+                ]
+              },
+              "mean_total_variation": 0.4786435647557179
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "test": {
+        "junction": {
+          "action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 5,
+            "n": 20,
+            "rate": 0.25,
+            "wilson95": [
+              0.11186170140766569,
+              0.468700877618744
+            ]
+          },
+          "action_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 9,
+                "n": 20,
+                "rate": 0.45,
+                "wilson95": [
+                  0.2581978582556243,
+                  0.6579146575496577
+                ]
+              },
+              "mean_total_variation": 0.46160075487314317
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5013473525643348
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.45966901209467326
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5012304451316595
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 38,
+            "n": 80,
+            "rate": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 12,
+            "n": 80,
+            "rate": 0.15,
+            "wilson95": [
+              0.08794040506163547,
+              0.24413228561323347
+            ]
+          },
+          "action_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 34,
+                "n": 80,
+                "rate": 0.425,
+                "wilson95": [
+                  0.3225656178960177,
+                  0.5343071015343113
+                ]
+              },
+              "mean_total_variation": 0.42504207660585963
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.5027012323495
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.49918864227647647
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 40,
+                "n": 80,
+                "rate": 0.5,
+                "wilson95": [
+                  0.3929741508611972,
+                  0.6070258491388028
+                ]
+              },
+              "mean_total_variation": 0.505878966813907
+            }
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 10,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.2775327998628892
+            ]
+          }
+        }
+      }
+    }
+  },
+  "20261203/1/E4": {
+    "samples": {
+      "train/junction": 12800
+    },
+    "metrics": {
+      "train": {
+        "junction": {
+          "action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 89,
+            "n": 228,
+            "rate": 0.39035087719298245,
+            "wilson95": [
+              0.3293471313094024,
+              0.45498824919443603
+            ]
+          },
+          "action_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "probes": {},
+          "oracle_action_accuracy": {
+            "count": 228,
+            "n": 228,
+            "rate": 1.0,
+            "wilson95": [
+              0.9834306649024968,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 60,
+            "n": 60,
+            "rate": 1.0,
+            "wilson95": [
+              0.93982814785791,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "candidate_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "direction_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {},
+          "oracle_action_accuracy": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "validation": {
+        "junction": {
+          "action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 15,
+            "n": 30,
+            "rate": 0.5,
+            "wilson95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 16,
+                "n": 30,
+                "rate": 0.5333333333333333,
+                "wilson95": [
+                  0.36142299619873297,
+                  0.6976761109230025
+                ]
+              },
+              "mean_total_variation": 0.5333333333333333
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 15,
+                "n": 30,
+                "rate": 0.5,
+                "wilson95": [
+                  0.33154125640533766,
+                  0.6684587435946623
+                ]
+              },
+              "mean_total_variation": 0.5
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 18,
+                "n": 30,
+                "rate": 0.6,
+                "wilson95": [
+                  0.42320360253322475,
+                  0.7540937188319815
+                ]
+              },
+              "mean_total_variation": 0.6000000000300532
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 30,
+                "n": 30,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8864866068260312,
+                  1.0
+                ]
+              },
+              "mean_total_variation": 0.9999975562095642
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 30,
+            "n": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 53,
+            "n": 120,
+            "rate": 0.44166666666666665,
+            "wilson95": [
+              0.3559974669953786,
+              0.5309547690868035
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "both_twin_actions_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "goal_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 120,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.031019166418703486
+                ]
+              },
+              "mean_total_variation": 5.6762300142123594e-21
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 120,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.031019166418703486
+                ]
+              },
+              "mean_total_variation": 0.0
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 67,
+                "n": 120,
+                "rate": 0.5583333333333333,
+                "wilson95": [
+                  0.4690452309131966,
+                  0.6440025330046214
+                ]
+              },
+              "mean_total_variation": 0.555263255339023
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 108,
+                "n": 120,
+                "rate": 0.9,
+                "wilson95": [
+                  0.833318258891048,
+                  0.9418664079739892
+                ]
+              },
+              "mean_total_variation": 0.9051914969857118
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson95": [
+              0.9689808335812966,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": null
+          }
+        }
+      },
+      "test": {
+        "junction": {
+          "action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 10,
+            "n": 20,
+            "rate": 0.5,
+            "wilson95": [
+              0.2992980081982123,
+              0.7007019918017877
+            ]
+          },
+          "action_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 9,
+                "n": 20,
+                "rate": 0.45,
+                "wilson95": [
+                  0.2581978582556243,
+                  0.6579146575496577
+                ]
+              },
+              "mean_total_variation": 0.45
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 10,
+                "n": 20,
+                "rate": 0.5,
+                "wilson95": [
+                  0.2992980081982123,
+                  0.7007019918017877
+                ]
+              },
+              "mean_total_variation": 0.5
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 14,
+                "n": 20,
+                "rate": 0.7,
+                "wilson95": [
+                  0.4810271816464765,
+                  0.8545227551323956
+                ]
+              },
+              "mean_total_variation": 0.7000000000225998
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 20,
+                "n": 20,
+                "rate": 1.0,
+                "wilson95": [
+                  0.8388748419471806,
+                  1.0
+                ]
+              },
+              "mean_total_variation": 0.9999975562095642
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 20,
+            "n": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        },
+        "corridor": {
+          "action_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "candidate_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "direction_accuracy": {
+            "count": 38,
+            "n": 80,
+            "rate": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "action_twin_flip": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "both_twin_actions_correct": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "goal_twin_flip": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "probes": {
+            "shuffle_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 80,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0458181295355271
+                ]
+              },
+              "mean_total_variation": 5.343440329509129e-26
+            },
+            "zero_visual": {
+              "argmax_changed": {
+                "count": 0,
+                "n": 80,
+                "rate": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.0458181295355271
+                ]
+              },
+              "mean_total_variation": 0.0
+            },
+            "rotate_pose_90": {
+              "argmax_changed": {
+                "count": 56,
+                "n": 80,
+                "rate": 0.7,
+                "wilson95": [
+                  0.5923184607866026,
+                  0.7893542873991866
+                ]
+              },
+              "mean_total_variation": 0.7071233116408822
+            },
+            "remove_memory": {
+              "argmax_changed": {
+                "count": 76,
+                "n": 80,
+                "rate": 0.95,
+                "wilson95": [
+                  0.8783772379535698,
+                  0.9803864454644556
+                ]
+              },
+              "mean_total_variation": 0.9499839990301098
+            }
+          },
+          "oracle_action_accuracy": {
+            "count": 80,
+            "n": 80,
+            "rate": 1.0,
+            "wilson95": [
+              0.9541818704644728,
+              1.0
+            ]
+          },
+          "oracle_both_correct": {
+            "count": 40,
+            "n": 40,
+            "rate": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "oracle_twin_flip": {
+            "count": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "scenes_both_actions_correct_at_all_states": {
+            "count": 10,
+            "n": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
