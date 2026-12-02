@@ -67,8 +67,11 @@ def bindings(run):
     names = ["plan.json", "plan.sha256", "holdout-index.json", "junction-state-audit.json",
              "development-augmented-data/examples.pt", "development-augmented-data/data-audit.json",
              "prefit-checkpoints.sha256", *(f"prefit-{seed}/metrics.json" for seed in SEEDS)]
-    sources = ("t1_phase3e_icml_once.py", "t1_phase3e_icml_heads.py", "t1_phase3e_icml_data.py",
-               "t1_phase3e_grid_plan.py", "t1_phase3e_pair_features.py")
+    sources = ["t1_phase3e_icml_once.py", "t1_phase3e_icml_heads.py", "t1_phase3e_icml_data.py",
+               "t1_phase3e_grid_plan.py", "t1_phase3e_pair_features.py"]
+    if (run/"common-follower-audit.json").is_file():
+        names.extend(("common-follower-audit.json","common-follower.pt"))
+        sources.append("t1_phase3e_icml_calibrate.py")
     return dict(run={name:digest(run/name) for name in names},
                 source={name:digest(SOURCE/name) for name in sources})
 
@@ -93,6 +96,15 @@ def development_gates(run):
     validation = [row for row in rows if row["split"]=="validation" and row["dependent"]]
     first = training[0]
     results = {}
+    shared = None
+    if (run/"common-follower-audit.json").is_file():
+        calibration = read_json(run/"common-follower-audit.json")
+        checkpoint = run/"common-follower.pt"
+        require(digest(checkpoint)==calibration["follower_sha256"]
+                and calibration["formal_holdout_used"] is False
+                and all(metric["rate"]>=.98 for metric in calibration["after"].values()),
+                "The shared follower must pass calibration and validation before the freeze")
+        shared = torch.load(checkpoint,map_location="cpu",weights_only=True)
     with torch.inference_mode():
         for seed in SEEDS:
             metrics = read_json(run / f"prefit-{seed}/metrics.json")
@@ -117,6 +129,11 @@ def development_gates(run):
                             f"E1 upper bound failed at {key}")
                     results[key] = dict(train=train,validation=val,sampled_junction_actions=len(sampled))
                 else:
+                    if shared is not None:
+                        state = model.state_dict()
+                        require(set(shared)=={name for name in state if name.startswith("follower.")}
+                                and all(torch.equal(state[name],value) for name,value in shared.items()),
+                                f"E4 used a different follower at {key}")
                     held,_ = evaluate(model,validation,group,"validation",probes=False)
                     oracle = held["junction"]["oracle_action_accuracy"]
                     batch = collate(validation[:2])

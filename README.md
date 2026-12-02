@@ -778,6 +778,19 @@ python3 -B code/minemem/t1_phase3e_icml_plot.py --metrics "$junction_run/ratio-m
 
 正式评分由上述队列统一启动。它先用 60 个检查点的哈希、旧开发上限和冻结场景清单建立 `formal-evaluation-seal.json`。开始读取新场景做策略评分前，程序核对全部 360 条岔口记录，并独占创建 `formal-evaluation-started.json`。该标记会阻止同一批场景重复启动正式评分。
 
+共用跟随头复核使用另一批 60 对冻结场景。校准只读取旧开发训练样本和规则生成的数值输入。E4 五档共用一份跟随头，其他模型原样复用。新场景经过采集和封存检查后走同一个一次性评分入口。
+
+```bash
+python3 -B code/minemem/t1_phase3e_icml_holdout.py "$repair_run/plan.json" \
+  --rng-seed 2026120201 --scenario-base 2138900000 --world-base 21490200 \
+  --excluded "${seed_inventories[@]}" "$junction_run/holdout-index.json"
+bash code/minemem/t1_phase3e_icml_collect.sh "$repair_run" --resume-ground
+bash code/minemem/t1_phase3e_icml_repair.sh "$repair_run" "$junction_run" "$stage_b" "$swap" \
+  "$compass_run" "$no_anchor/room-head.pt"
+```
+
+[共用跟随头复核](results/REPORT_phase3e_icml_follower_repair.md)
+
 在实验服务器上可每分钟检查两张评测卡、逐场结果和位姿诊断。监督脚本将最新状态写到 `latest.json`，有变化时追加到 `changes.jsonl`。漂移与零漂移按同一种子对照。指南针任务在漂移成功退出且 240 场结果齐全后启动，异常退出或缺少结果时等待复核。
 
 ```bash

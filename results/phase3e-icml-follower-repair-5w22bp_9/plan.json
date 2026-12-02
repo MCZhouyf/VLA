@@ -1,0 +1,569 @@
+{
+  "design": "icml-junction-twins-v2",
+  "rng_seed": 2026120201,
+  "excluded_worlds": 614,
+  "excluded_scenes": 2356,
+  "excluded_inventories": {
+    "dataset.jsonl:26071cd43605": "26071cd436057ce341f8fc8aa255b028415f0d677f3db20f88e65662e6c1842d",
+    "fixtures.json:0d7d0fcc5972": "0d7d0fcc5972a9dcf0da6b7fa2e177ab76fc65fb1c23326be8e28966b40c7638",
+    "seed-audit.json:53142905a0f1": "53142905a0f13f92d98b79191b80324b2faf2f41e100a91d8bad2530f63a9c45",
+    "seed-plan.json:7d89873c1300": "7d89873c130055f056ef0b8cced603175e93d11df7903c6b1389f0132a1764a9",
+    "fixtures.json:cfc26a39ff06": "cfc26a39ff068277007a4136e9787fb35eb12f9a973da41fdcfe48c70c44e461",
+    "dataset.jsonl:bc01ace18b44": "bc01ace18b44df803dbd03355fdcecd3c5c5e56b70e9e72b21177edc55b17b65",
+    "holdout-index.json:c72d9ec613a6": "c72d9ec613a640cfd1dfbc9b1185f5f52f3c2006768e22ad57a3314cec4e438c",
+    "plan.json:f6aeaf798652": "f6aeaf79865224b3d426143087e4c6bc534ab43e1be596f2311e690b778185f7",
+    "fixtures.json:ee2eb5df2447": "ee2eb5df2447baba0c988f865beb9d1f67d0f6fd9f0a1bcff709971dd7be0168",
+    "seed-audit.json:1cdfaa23e288": "1cdfaa23e2880bb112273663f29a33907757dbc6eeb7fc9887326a63825ec388",
+    "seed-plan.json:b2920f608741": "b2920f6087415a740ae0eba1e952f3a98ece99235ad8c5634b6b0816290a1a97",
+    "cache-plan.json:2c87c8c65b63": "2c87c8c65b63c1b24825755333ecd68a0eeb347a7cebd4a5d25153e75698c7a0",
+    "seed-audit.json:be90263c9b11": "be90263c9b11eb20563703806735de1b6bd0c8c9586f6b8305efbe3651c02ecc",
+    "seed-plan.json:b87ef234069d": "b87ef234069da43f12ec87af8166fd43b790339d070428da9802014eae4e8b8a",
+    "dataset.jsonl:1d1ecf1d407c": "1d1ecf1d407c858c0af5d440d9fc368d840893aeeeec453b23567cb688d1d2e4",
+    "seed-audit.json:907b404de28d": "907b404de28dfc800ace2c93d7c11789370934db3b0141a0ca9680869f37752f",
+    "seed-plan.json:eeee425da68c": "eeee425da68c2e783186b31d0ad7ec35a1871ef3b4ed0c53406e1aea0daa6b86",
+    "holdout-index.json:b96a4f765c20": "b96a4f765c20e6d69cf3491f78246aadaabc47323f7bb4e30a27c300ccef029a",
+    "plan.json:98969bb7c800": "98969bb7c800792456ec0667006634ad2e579537c2ba9db3f8dd0052d7a3c492"
+  },
+  "cases": [
+    {
+      "seed": 2138947888,
+      "world": 21490200,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 0,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138994071,
+      "world": 21490201,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 1,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138930312,
+      "world": 21490202,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 2,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138969586,
+      "world": 21490203,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 3,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138991631,
+      "world": 21490204,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 4,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138986185,
+      "world": 21490205,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 5,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138998927,
+      "world": 21490206,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 6,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138953996,
+      "world": 21490207,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 7,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138911277,
+      "world": 21490208,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 8,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138983198,
+      "world": 21490209,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 9,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138957363,
+      "world": 21490210,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 10,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138925643,
+      "world": 21490211,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 11,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138938018,
+      "world": 21490212,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 12,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138913572,
+      "world": 21490213,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 13,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138922863,
+      "world": 21490214,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 14,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138961480,
+      "world": 21490215,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 15,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138932071,
+      "world": 21490216,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 16,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138906667,
+      "world": 21490217,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 17,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138927005,
+      "world": 21490218,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 18,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138993894,
+      "world": 21490219,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 19,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138998211,
+      "world": 21490220,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 20,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138992637,
+      "world": 21490221,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 21,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138906501,
+      "world": 21490222,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 22,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138938508,
+      "world": 21490223,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 23,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138909302,
+      "world": 21490224,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 24,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138933899,
+      "world": 21490225,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 25,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138969952,
+      "world": 21490226,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 26,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138905662,
+      "world": 21490227,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 27,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138986212,
+      "world": 21490228,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 28,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138915537,
+      "world": 21490229,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 29,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138913681,
+      "world": 21490230,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 30,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138955572,
+      "world": 21490231,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 31,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138968146,
+      "world": 21490232,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 32,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138946423,
+      "world": 21490233,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 33,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138962738,
+      "world": 21490234,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 34,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138983556,
+      "world": 21490235,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 35,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138927019,
+      "world": 21490236,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 36,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138915750,
+      "world": 21490237,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 37,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138938431,
+      "world": 21490238,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 38,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138927263,
+      "world": 21490239,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 39,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138965879,
+      "world": 21490240,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 40,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138978493,
+      "world": 21490241,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 41,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138968544,
+      "world": 21490242,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 42,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138968325,
+      "world": 21490243,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 43,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138986146,
+      "world": 21490244,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 44,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138953287,
+      "world": 21490245,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 45,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138974662,
+      "world": 21490246,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 46,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138924478,
+      "world": 21490247,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 47,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138936286,
+      "world": 21490248,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 48,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138995338,
+      "world": 21490249,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 49,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138946676,
+      "world": 21490250,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 50,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138947225,
+      "world": 21490251,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 51,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138973006,
+      "world": 21490252,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 52,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138929553,
+      "world": 21490253,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 53,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138901499,
+      "world": 21490254,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 54,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138983877,
+      "world": 21490255,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 55,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138956168,
+      "world": 21490256,
+      "distance": 30,
+      "gold": 0,
+      "split": "test",
+      "ordinal": 56,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138977130,
+      "world": 21490257,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 57,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138978718,
+      "world": 21490258,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 58,
+      "junction_dense": true
+    },
+    {
+      "seed": 2138991152,
+      "world": 21490259,
+      "distance": 30,
+      "gold": 1,
+      "split": "test",
+      "ordinal": 59,
+      "junction_dense": true
+    }
+  ]
+}
