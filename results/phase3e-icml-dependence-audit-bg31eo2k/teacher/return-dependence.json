@@ -1,0 +1,167 @@
+{
+  "index_sha256": "bc01ace18b44df803dbd03355fdcecd3c5c5e56b70e9e72b21177edc55b17b65",
+  "action_categories": [
+    "forward",
+    "left",
+    "right",
+    "stopped"
+  ],
+  "primary_radius_blocks": 1,
+  "includes_visible_only_in_training_mixture": true,
+  "summaries": [
+    {
+      "role": "train",
+      "group": 10,
+      "episodes": 37,
+      "return_states": 4986,
+      "teacher_replay_matches": 4986,
+      "all_pose_action_changes": 1944,
+      "hidden_junction_1m": 540,
+      "hidden_junction_2m": 576,
+      "hidden_junction_3m": 576
+    },
+    {
+      "role": "train",
+      "group": 30,
+      "episodes": 23,
+      "return_states": 5588,
+      "teacher_replay_matches": 5588,
+      "all_pose_action_changes": 1804,
+      "hidden_junction_1m": 330,
+      "hidden_junction_2m": 440,
+      "hidden_junction_3m": 550
+    },
+    {
+      "role": "train",
+      "group": 60,
+      "episodes": 18,
+      "return_states": 7014,
+      "teacher_replay_matches": 7014,
+      "all_pose_action_changes": 1394,
+      "hidden_junction_1m": 255,
+      "hidden_junction_2m": 340,
+      "hidden_junction_3m": 425
+    },
+    {
+      "role": "train",
+      "group": 100,
+      "episodes": 15,
+      "return_states": 8224,
+      "teacher_replay_matches": 8224,
+      "all_pose_action_changes": 1162,
+      "hidden_junction_1m": 224,
+      "hidden_junction_2m": 294,
+      "hidden_junction_3m": 364
+    },
+    {
+      "role": "train",
+      "group": "t1_only",
+      "episodes": 93,
+      "return_states": 25812,
+      "teacher_replay_matches": 25812,
+      "all_pose_action_changes": 6304,
+      "hidden_junction_1m": 1349,
+      "hidden_junction_2m": 1650,
+      "hidden_junction_3m": 1915
+    },
+    {
+      "role": "train",
+      "group": "visible",
+      "episodes": 834,
+      "return_states": 18332,
+      "teacher_replay_matches": 0,
+      "all_pose_action_changes": 0,
+      "hidden_junction_1m": 0,
+      "hidden_junction_2m": 0,
+      "hidden_junction_3m": 0
+    },
+    {
+      "role": "train",
+      "group": "training_mixture",
+      "episodes": 927,
+      "return_states": 44144,
+      "teacher_replay_matches": 25812,
+      "all_pose_action_changes": 6304,
+      "hidden_junction_1m": 1349,
+      "hidden_junction_2m": 1650,
+      "hidden_junction_3m": 1915
+    },
+    {
+      "role": "dart",
+      "group": 10,
+      "episodes": 13,
+      "return_states": 2908,
+      "teacher_replay_matches": 2908,
+      "all_pose_action_changes": 1180,
+      "hidden_junction_1m": 352,
+      "hidden_junction_2m": 369,
+      "hidden_junction_3m": 369
+    },
+    {
+      "role": "dart",
+      "group": 30,
+      "episodes": 8,
+      "return_states": 3189,
+      "teacher_replay_matches": 3189,
+      "all_pose_action_changes": 925,
+      "hidden_junction_1m": 168,
+      "hidden_junction_2m": 238,
+      "hidden_junction_3m": 278
+    },
+    {
+      "role": "dart",
+      "group": 60,
+      "episodes": 6,
+      "return_states": 3970,
+      "teacher_replay_matches": 3970,
+      "all_pose_action_changes": 694,
+      "hidden_junction_1m": 121,
+      "hidden_junction_2m": 177,
+      "hidden_junction_3m": 219
+    },
+    {
+      "role": "dart",
+      "group": 100,
+      "episodes": 5,
+      "return_states": 4080,
+      "teacher_replay_matches": 4080,
+      "all_pose_action_changes": 565,
+      "hidden_junction_1m": 103,
+      "hidden_junction_2m": 122,
+      "hidden_junction_3m": 156
+    },
+    {
+      "role": "dart",
+      "group": "t1_only",
+      "episodes": 32,
+      "return_states": 14147,
+      "teacher_replay_matches": 14147,
+      "all_pose_action_changes": 3364,
+      "hidden_junction_1m": 744,
+      "hidden_junction_2m": 906,
+      "hidden_junction_3m": 1022
+    },
+    {
+      "role": "dart",
+      "group": "visible",
+      "episodes": 239,
+      "return_states": 9522,
+      "teacher_replay_matches": 0,
+      "all_pose_action_changes": 0,
+      "hidden_junction_1m": 0,
+      "hidden_junction_2m": 0,
+      "hidden_junction_3m": 0
+    },
+    {
+      "role": "dart",
+      "group": "training_mixture",
+      "episodes": 271,
+      "return_states": 23669,
+      "teacher_replay_matches": 14147,
+      "all_pose_action_changes": 3364,
+      "hidden_junction_1m": 744,
+      "hidden_junction_2m": 906,
+      "hidden_junction_3m": 1022
+    }
+  ]
+}

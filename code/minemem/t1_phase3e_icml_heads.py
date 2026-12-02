@@ -35,6 +35,9 @@ class Head(nn.Module):
         features = torch.stack((angle/180,torch.deg2rad(angle).sin(),distance.log1p()/4),dim=-1)
         return self.follower(features)
 
+    def action_logits(self,current,prior,memory,room):
+        return self.action(torch.cat((current,prior,memory),dim=-1))
+
     def forward(self, batch, group, probe=None):
         grid,geom,mask = (batch[key] for key in ("memory","geometry","mask"))
         if probe=="shuffle_visual":
@@ -56,7 +59,7 @@ class Head(nn.Module):
         room = self.room(side_memory).squeeze(-1)
         direction = self.direction(torch.cat((memory,current[:,-4:]),dim=-1))
         if group!="E4":
-            action = self.action(torch.cat((current,prior,memory),dim=-1))
+            action = self.action_logits(current,prior,memory,room)
             return dict(action=action,room=room,target_direction=direction)
 
         goal_logits = self.goal(values).squeeze(-1).masked_fill(~mask,-torch.inf)

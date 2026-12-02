@@ -791,6 +791,19 @@ bash code/minemem/t1_phase3e_icml_repair.sh "$repair_run" "$junction_run" "$stag
 
 [共用跟随头复核](results/REPORT_phase3e_icml_follower_repair.md)
 
+比例复核可直接读取归档的逐状态预测，生成按岔口位置和孪生臂拆分的表与以绝对抽样数作横轴的图。路由对照只使用旧版独立测试之前的开发数据，`junction_run` 指首次正式运行的目录，其中的 `development-augmented-data` 是专用开发语料。教师统计仅打开原始训练归档的 `episode.json`。
+
+```bash
+python3 -B code/minemem/t1_phase3e_icml_archive_audit.py --archive "$repair_archive" --output "$audit_output"
+python3 -B code/minemem/t1_phase3e_icml_routing_audit.py \
+  --data "$junction_run/development-augmented-data/examples.pt" --original "$junction_run" \
+  --seed 20261201 --output "$audit_output/development-20261201"
+python3 -B code/minemem/t1_phase3e_dependence_audit.py --index "$formal_run/index/dataset.jsonl" \
+  --output "$audit_output/teacher"
+```
+
+[记忆依赖比例完整复核](results/REPORT_phase3e_icml_dependence_audit.md)
+
 在实验服务器上可每分钟检查两张评测卡、逐场结果和位姿诊断。监督脚本将最新状态写到 `latest.json`，有变化时追加到 `changes.jsonl`。漂移与零漂移按同一种子对照。指南针任务在漂移成功退出且 240 场结果齐全后启动，异常退出或缺少结果时等待复核。
 
 ```bash
